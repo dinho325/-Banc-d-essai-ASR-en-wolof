@@ -129,9 +129,9 @@ python scripts/03_evaluer.py
 
 | Membre | Nom | Branche | Responsabilité | Dossiers |
 |---|---|---|---|---|
-| 1 | _à compléter_ | `membre1/donnees` | Jeu de test, enregistrements, 8 kHz, fuite de données | `data/`, `src/asr_wolof/data/` |
-| 2 | _à compléter_ | `membre2/modeles` | Les trois modèles, temps de calcul | `configs/models.yaml`, `src/asr_wolof/models/` |
-| 3 | _à compléter_ | `membre3/evaluation` | Normalisation, WER/CER, erreurs, figures | `configs/eval.yaml`, `src/asr_wolof/evaluation/`, `results/`, `tests/` |
+| 1 | _à compléter_ | `	@dinho325/donnees` | Jeu de test, enregistrements, 8 kHz, fuite de données | `data/`, `src/asr_wolof/data/` |
+| 2 | _à compléter_ | `@maigadems/modeles` | Les trois modèles, temps de calcul | `configs/models.yaml`, `src/asr_wolof/models/` |
+| 3 | _à compléter_ | `@yohanfredyh/evaluation` | Normalisation, WER/CER, erreurs, figures | `configs/eval.yaml`, `src/asr_wolof/evaluation/`, `results/`, `tests/` |
 
 Tout le monde enregistre des phrases, annote des erreurs et rédige le rapport. Méthode de travail et formats d'échange : [CONTRIBUTING.md](CONTRIBUTING.md).
 
