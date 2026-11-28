@@ -1,0 +1,155 @@
+# Banc d'essai ASR en wolof
+
+> Avant de construire un service vocal en wolof, il faut savoir quel modèle existant s'en sort le mieux, **et pourquoi**.
+
+Projet P6, réalisé en groupe de 3.
+
+## Objectif
+
+Comparer au moins trois modèles de reconnaissance vocale (ASR) sur **le même jeu de test**, mesurer WER, CER et temps de calcul, puis expliquer les erreurs.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[FLEURS wo_sn<br/>+ 50 phrases du groupe] --> B[Manifeste<br/>CSV]
+    B --> C[3 modèles ASR]
+    C --> D[Normalisation]
+    D --> E[WER / CER / temps]
+    E --> F[Analyse de 50 erreurs]
+```
+
+## Modèles comparés
+
+| Clé | Modèle | Base | À savoir |
+|---|---|---|---|
+| `whisper` | [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) | Whisper | Le wolof (`wo`) **ne figure pas** dans la liste des langues de Whisper : le réglage de langue doit être documenté. |
+| `mms` | [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all) + adaptateur `wol` | wav2vec 2.0 (CTC) | Licence CC-BY-NC 4.0 (usage non commercial). |
+| `kiriku` | [AIHubSN/Kiriku-Wolof-ASR](https://huggingface.co/AIHubSN/Kiriku-Wolof-ASR) | whisper-large-v2 affiné | Accès sur demande (modèle *gated*). Sans jeton de langue forcé. |
+
+L'exemple de code de la fiche Kiriku charge `AIHubSN/kiriku-ASR`, un identifiant différent du nom du dépôt : vérifier lequel se charge avant le premier test.
+
+## Jeu de test
+
+| Source | Contenu | Emplacement |
+|---|---|---|
+| [FLEURS](https://huggingface.co/datasets/google/fleurs) `wo_sn` | Phrases wolof, split `test` | `data/raw/fleurs/` |
+| Groupe | 50 phrases enregistrées par les 3 membres | `data/raw/groupe/` |
+
+### Attention : risque de fuite de données
+
+Kiriku est entraîné sur [galsenai/wolof-audio-data](https://huggingface.co/datasets/galsenai/wolof-audio-data), dont la fiche cite **FLEURS** parmi ses sources (présent dans le split `train`). Un score de Kiriku sur FLEURS peut donc être artificiellement bon.
+
+Règles du projet :
+
+1. Avant toute évaluation, chercher les phrases de test FLEURS dans les données d'entraînement (`src/asr_wolof/data/fuite.py`).
+2. Retirer les phrases communes, pour les **trois** modèles.
+3. Publier les scores **séparément** pour FLEURS et pour les 50 phrases du groupe (inédites à condition d'être rédigées par nous).
+
+## Mesures
+
+| Mesure | Définition |
+|---|---|
+| WER | Taux d'erreur par mot, calculé sur tout le corpus (pas une moyenne des phrases) |
+| CER | Taux d'erreur par caractère, même principe |
+| RTF | Temps d'inférence / durée audio, hors chargement du modèle, même machine pour les trois |
+
+**Piège principal :** l'orthographe du wolof n'est pas stabilisée dans l'usage, ce qui fait exploser le WER. On ne conclut jamais sur le WER seul : il faut le CER **et** l'analyse qualitative. Les scores sont donnés avant et après normalisation. La normalisation principale conserve les lettres et les accents (`à é ë ó ñ ŋ`).
+
+## Analyse d'erreurs
+
+50 erreurs tirées au sort (graine fixe), réparties entre les trois modèles (17 / 17 / 16), classées à la main :
+
+| Catégorie | Sens |
+|---|---|
+| `orthographe` | Bon mot, graphie différente |
+| `mot_francais` | Mot français mal reconnu ou « wolofisé » |
+| `nombre` | Nombre, montant, date |
+| `nom_propre` | Personne, lieu, organisation |
+| `mot_manquant` | Mot absent de la transcription |
+| `autre` | Tout le reste (à commenter) |
+
+## Extensions
+
+- [ ] Phrases mélangeant wolof et français (`data/extensions/code_switching/`)
+- [ ] Audio dégradé à 8 kHz pour simuler le téléphone (`data/processed/8k/`)
+- [ ] Montants en *dërëm* (1 dërëm = 5 F CFA) (`data/extensions/montants_derem/`)
+
+## Structure du dépôt
+
+```text
+.
+├── configs/                 # modèles et paramètres d'évaluation
+├── data/
+│   ├── raw/{fleurs,groupe}/     # audio d'origine (non versionné)
+│   ├── processed/{16k,8k}/      # audio préparé (non versionné)
+│   ├── manifests/               # CSV décrivant le jeu de test
+│   └── extensions/              # code-switching, montants en dërëm
+├── src/asr_wolof/
+│   ├── data/                    # préparation, dégradation, fuite de données
+│   ├── models/                  # un fichier par modèle
+│   └── evaluation/              # normalisation, métriques, erreurs
+├── scripts/                 # points d'entrée du pipeline
+├── notebooks/               # exploration
+├── results/                 # prédictions, métriques, erreurs, figures
+├── reports/                 # rapport final
+└── tests/
+```
+
+## Installation
+
+Prérequis : Python 3.11, Git, FFmpeg. Un GPU est fortement conseillé (Google Colab peut dépanner).
+
+```bash
+git clone <URL_DU_DEPOT>
+cd <NOM_DU_DOSSIER>
+
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell : .venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+pip install -e .
+
+hf auth login                    # nécessaire pour Kiriku (accepter d'abord les conditions sur sa page)
+```
+
+## Utilisation
+
+> Les scripts sont pour l'instant des squelettes : chaque membre complète sa partie.
+
+```bash
+python scripts/01_preparer_donnees.py
+python scripts/02_transcrire.py --model whisper
+python scripts/02_transcrire.py --model mms
+python scripts/02_transcrire.py --model kiriku
+python scripts/03_evaluer.py
+```
+
+## Équipe et branches
+
+| Membre | Nom | Branche | Responsabilité | Dossiers |
+|---|---|---|---|---|
+| 1 | _à compléter_ | `membre1/donnees` | Jeu de test, enregistrements, 8 kHz, fuite de données | `data/`, `src/asr_wolof/data/` |
+| 2 | _à compléter_ | `membre2/modeles` | Les trois modèles, temps de calcul | `configs/models.yaml`, `src/asr_wolof/models/` |
+| 3 | _à compléter_ | `membre3/evaluation` | Normalisation, WER/CER, erreurs, figures | `configs/eval.yaml`, `src/asr_wolof/evaluation/`, `results/`, `tests/` |
+
+Tout le monde enregistre des phrases, annote des erreurs et rédige le rapport. Méthode de travail et formats d'échange : [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Résultats
+
+| Modèle | Jeu | WER brut | WER normalisé | CER normalisé | RTF |
+|---|---|---|---|---|---|
+| Whisper large-v3 | FLEURS | – | – | – | – |
+| Whisper large-v3 | Groupe | – | – | – | – |
+| MMS `wol` | FLEURS | – | – | – | – |
+| MMS `wol` | Groupe | – | – | – | – |
+| Kiriku | FLEURS | – | – | – | – |
+| Kiriku | Groupe | – | – | – | – |
+
+## Conclusion
+
+_À rédiger : quel modèle, pour quel usage, et pourquoi._
+
+## Consentement et licences
+
+Les voix enregistrées sont des données personnelles : l'audio n'est pas versionné, et chaque personne enregistrée donne son accord avant tout partage. Respecter les licences de chaque modèle et jeu de données.

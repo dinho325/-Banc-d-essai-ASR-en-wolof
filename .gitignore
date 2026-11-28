@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Audio (voix = données personnelles, fichiers lourds)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.opus
+*.m4a
+/data/raw/**
+!/data/raw/**/
+!/data/raw/**/.gitkeep
+/data/processed/**
+!/data/processed/**/
+!/data/processed/**/.gitkeep
+
+# Modèles et caches
+*.bin
+*.pt
+*.ckpt
+*.safetensors
+.cache/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/

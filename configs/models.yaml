@@ -1,0 +1,10 @@
+whisper:
+  model_id: openai/whisper-large-v3
+  task: transcribe
+  language: null      # pas de jeton "wo" : null = détection automatique ; noter tout autre choix
+mms:
+  model_id: facebook/mms-1b-all
+  target_lang: wol
+kiriku:
+  model_id: AIHubSN/Kiriku-Wolof-ASR   # la fiche montre aussi AIHubSN/kiriku-ASR : à vérifier
+  language: null      # prévu sans jeton de langue forcé

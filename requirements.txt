@@ -1,0 +1,16 @@
+torch
+torchaudio
+transformers>=4.44
+accelerate
+# datasets 4.x décode l'audio via torchcodec, plus délicat à installer sous Windows
+datasets>=3.0,<4
+huggingface_hub
+soundfile
+librosa
+jiwer
+pandas
+pyyaml
+tqdm
+matplotlib
+jupyter
+pytest

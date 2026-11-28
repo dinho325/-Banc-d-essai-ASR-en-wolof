@@ -1,0 +1,9 @@
+seed: 42
+normalisation:
+  unicode: NFC
+  minuscules: true
+  supprimer_ponctuation: true
+  conserver_accents: true
+erreurs:
+  total: 50
+  categories: [orthographe, mot_francais, nombre, nom_propre, mot_manquant, autre]
