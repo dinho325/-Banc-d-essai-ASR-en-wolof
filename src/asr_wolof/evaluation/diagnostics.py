@@ -25,3 +25,12 @@ def ecritures(texte: str) -> Counter:
 def autre_ecriture(texte: str) -> set[str]:
     """Écritures autres que latine présentes dans le texte (vide si tout est latin)."""
     return {e for e in ecritures(texte) if e != "LATIN"}
+
+
+def repetition(texte: str) -> bool:
+    """Vrai si un groupe d'un à trois mots se répète au moins quatre fois de suite."""
+    return bool(_BOUCLE.search(texte.lower()))
+
+
+def trop_longue(reference: str, hypothese: str, seuil: float = _SEUIL_LONGUEUR) -> bool:
+    return len(hypothese.split()) > seuil * max(1, len(reference.split()))
