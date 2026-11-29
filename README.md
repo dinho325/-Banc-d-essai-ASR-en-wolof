@@ -56,6 +56,18 @@ Règles du projet :
 
 **Piège principal :** l'orthographe du wolof n'est pas stabilisée dans l'usage, ce qui fait exploser le WER. On ne conclut jamais sur le WER seul : il faut le CER **et** l'analyse qualitative. Les scores sont donnés avant et après normalisation. La normalisation principale conserve les lettres et les accents (`à é ë ó ñ ŋ`).
 
+### Normalisation
+
+Appliquée à l'identique aux références et aux hypothèses ([`normalisation.py`](src/asr_wolof/evaluation/normalisation.py)) :
+
+| Variante | Traitement | Sert à |
+|---|---|---|
+| `brute` | Unicode NFC, espaces | Ce que le modèle a réellement écrit (casse, ponctuation) |
+| `normalisee` (**principale**) | + minuscules, ponctuation et symboles retirés ; accents et `ñ ŋ` conservés | Les scores de référence |
+| `souple` | + accents retirés (sauf `ñ ŋ`), lettres doublées réduites (`aa` → `a`) | Mesurer la part du WER due à l'orthographe |
+
+Chaque WER est accompagné d'un **intervalle de confiance à 95 %** (bootstrap sur les phrases, 1 000 tirages). Deux modèles sont comparés par **bootstrap apparié** sur les mêmes phrases : si l'intervalle de l'écart contient 0, ils ne sont pas départagés.
+
 ## Analyse d'erreurs
 
 50 erreurs tirées au sort (graine fixe), réparties entre les trois modèles (17 / 17 / 16), classées à la main :
