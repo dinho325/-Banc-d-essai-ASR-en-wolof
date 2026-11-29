@@ -1,0 +1,369 @@
+id,condition,model,hypothesis,audio_duration_s,inference_time_s,device
+fleurs_0001,16k,mms,romanticism amoon na benn yeef dogu ci aada bu bàyyeeko ci bindkat yi ku melni get fec akslajcell,18.060,0.5807,cuda:Tesla T4
+fleurs_0002,16k,mms,tegul benn lim ngir dag yi di wax né nañ ko def werko ci liwaa sin di dugal ci wàllu kom,12.360,0.3826,cuda:Tesla T4
+fleurs_0003,16k,mms,wale bu koccamo bërëbu liggéeyu kaay la biñu gëna tammu ci cili ñunu gen di ko xame ci turu yosé mit bu amerige du sud mu bari lool ay muy ak xeer yu mag,14.760,0.4639,cuda:Tesla T4
+fleurs_0004,16k,mms,mën nga tamit bëgga saytu ay digale yu joge ci jëwriñ yi digle yu wuute ak sa bos waaye seeni xalaat ngir seeni nit la,14.280,0.4590,cuda:Tesla T4
+fleurs_0005,16k,mms,mën nga tamit bëgge saytu ay digley yu jóge ci jëwriñ yi digley yu wuute ak sabos waye seeni xalaat ngir seeni nit la,17.280,0.5531,cuda:Tesla T4
+fleurs_0006,16k,mms,mën na nekk tamit lu am njëriñ ngir kenn jënd ab whildecard buy joxe ay dugg ngir yeneeni tànneefu park ci afrik di sud wala park nasional yi nekk ci afrik di sud yépp,22.320,0.7349,cuda:Tesla T4
+fleurs_0007,16k,mms,juytu polis bi chandra chekta solanqi wax nane ni ki ñu tuumal dafa ñëw ci tribinal bi ak kanam guñu nëbb,11.640,0.3651,cuda:Tesla T4
+fleurs_0008,16k,mms,njiitu polis bi chandrashekar solanki waxna ni kuñu tuumal dafa ñëw ci turbinal bi ak kanam guñu nëbb,13.800,0.4528,cuda:Tesla T4
+fleurs_0009,16k,mms,cendra shekta solanki waxngiitu polis bi kiñu tuumal dafa ñëw ci tiribinaal bi ak kanam guñu nëbb,35.160,1.2731,cuda:Tesla T4
+fleurs_0010,16k,mms,seeni doxalin niroowul ak bennnekk ci suuf bi yamale tangaay bi waaye amna doole ak kamb yu xoot yi ci suuf si glandcruching bu united states geological survey usgs kureelu astrologie ak northern arizona university nekkoon ci flashtaf arizona moo ko wax,34.440,1.2720,cuda:Tesla T4
+fleurs_0011,16k,mms,ootaay bi tambali nawoot koppar ngir ay pexe yu ñaaw ci xol ci lëpp 205 ak leeral nifbi dafa wara tan fukk ci liggéey katam ngir ñu jógulo ci walo pornomar,19.380,0.6123,cuda:Tesla T4
+fleurs_0012,16k,mms,ci yeneen biiwaan baxal ndox benn waxtu doyna ci yeneen dañuy soxla waxta yu bare,11.400,0.3755,cuda:Tesla T4
+fleurs_0013,16k,mms,tur yépp ci wetu baatu ci njir yew dañuy tambali ci araf bu mag donte ci diggu baatal bi la nekk,11.520,0.3753,cuda:Tesla T4
+fleurs_0014,16k,mms,ndém ak parku nasiyonal yu afrik du sud yépp amna ay waxtaan bés bune ak fay ngir lugg ci bereb bi,18.540,0.6012,cuda:Tesla T4
+fleurs_0015,16k,mms,ndéem ak parku nasional yu afrik du sud yépp am na ay waxtaan bées bu nekk ak fay ngir dugg ci berëb bi,19.680,0.6173,cuda:Tesla T4
+fleurs_0016,16k,mms,tey gunoor yi mënul lem seeni laaf mooy lëppa lepp ak xund-xund yi,8.640,0.2802,cuda:Tesla T4
+fleurs_0017,16k,mms,tay bunoor yu mënu lem seeni laaf mooy lëpalë ak xundu-xund yi,7.680,0.2503,cuda:Tesla T4
+fleurs_0018,16k,mms,oliver sax ci téerén bu tuddu the president spich wax na ni nit ñakk mëna xam liñuy wax ci kàddu ndax xel bu yaqu mënul raññele dara ci lu baax,20.280,0.6266,cuda:Tesla T4
+fleurs_0019,16k,mms,segg rabu àll wu am doole la mën na yéekk xarañaayu ci noonu feey tepp lu sorilool mën na xëcc lu toll dooley juró minit ñu am doole,21.660,0.7586,cuda:Tesla T4
+fleurs_0020,16k,mms,gëstuywaa sience yamoon ci def experience kese suñuy wax experience mooy saytu bi ñuy def ngir mëna teggi menn wala ay mbir yiñ jaakaaroon ni mën na nekk amal ay laaj yu bari ak setlu yu bari te tegu ci xam-xam,26.880,0.9796,cuda:Tesla T4
+fleurs_0021,16k,mms,gëstuy waa sience yamul ci def experience kese suñuy wax experience mooy saytu bi njuy dekk ngir mëna teggi nenn wala ay yir yuñ jaakaaroon ni mën na nekk amal ay laaj yu bari ak seklu yu bari te tegg ci xam xam,27.180,0.9636,cuda:Tesla T4
+fleurs_0022,16k,mms,gëstuy waa sience yamul ci def experience kese suñuy wax experience mooy saytu bi ñuy def ngir mën na teggi mën wala ay mbir yiñ yaakaaroon ni mën na nekk amal ay laaj yu bari ak seetlu yu bari te tegu ci xam-xam,25.320,0.8441,cuda:Tesla T4
+fleurs_0023,16k,mms,apia mooy kapitalu samoa dëkk bi dafa ne ci ddun bu ëppolu te am ay nit yu new 45,11.040,0.3702,cuda:Tesla T4
+fleurs_0024,16k,mms,ci misal nataal bi gëna siiw ci wàll foto ak tolluwaayam ci àdduna mooy 35 mm mu nekkoon tayyu film bi gëna na am doole ci wëtu jamono film analog bi,15.660,0.5521,cuda:Tesla T4
+fleurs_0025,16k,mms,moo waral sum botay àndee di liggéendoo ngir safara benn jafe-jafe mën na jurpaxe mu bees mu solo ngir safara bugg bugu cliyaan bi,10.500,0.3631,cuda:Tesla T4
+fleurs_0026,16k,mms,mo waral su mboo tay àndee di liggéeyan door ngir safara benn jafe-jafe mën na jur paxe mu bees u solo ngir saafara bëgg bëggu kiliyaan bi,12.240,0.3888,cuda:Tesla T4
+fleurs_0027,16k,mms,moo waral su mbootay ànde di liggéendoor ngir safaral benn jafe-jafe mën na jutpexe mu bees mu solo ngir saafaral bëgg-bëggu cliyaan bi,12.840,0.4402,cuda:Tesla T4
+fleurs_0028,16k,mms,ànd nañu ak waxu u-sop bi ni liggën ci sunu jongantekat yi ak kureelu jonante yi ak seen tàggat yaram mën na gën jëm ci kanam ak ay soppi te yu am solo ci biir moo gën wet,19.320,0.5979,cuda:Tesla T4
+fleurs_0029,16k,mms,ci yenn yoon yi liggéeyu kaay yu mag yi am nañu seeni roppalaanu bopp waye yeneen yoon yi rawatina yu ndaw yi am nañu ay jafe-jafe,24.780,0.8376,cuda:Tesla T4
+fleurs_0030,16k,mms,xaley danu leen di yóbb ci ay njaboot yu leen ni toppato mir ay mbir yu bare yu nekk ci digante ñakk toppato sàkku ba ci nangu linu yor,23.460,0.8557,cuda:Tesla T4
+fleurs_0031,16k,mms,reer bu yomb te siwitam ci jamono nawet mooy ba amb mooru ak diw oliv tamate aw kafka bu am bu melni formac jenton,13.980,0.4708,cuda:Tesla T4
+fleurs_0032,16k,mms,reer buy yombte siiw itam ci jamono yu nawet mooy paa amb olie mburu ak diw olive tamate ak cafka bu am lu melni formas jëm pon,21.180,0.7584,cuda:Tesla T4
+fleurs_0033,16k,mms,am na ñaari pàcc yoo xam ni ñooy boolu sos lu melni xeer ci yaram te loolu dafay tere roño bi di dox nimu wore loolu la gistukat yi nekk ci daara ju maj yi wax,23.160,0.8325,cuda:Tesla T4
+fleurs_0034,16k,mms,mënul woona jël dorog yi nga soxla ngir mën na dekku mettitam ndax dañoo yagg po yi,11.520,0.3815,cuda:Tesla T4
+fleurs_0035,16k,mms,bishek benn setlukat wax nañu ni day xalaat ci tollufaayu yax ndéem ay kurel nit yu bari ci mbedd bi di yax jay ak njaay yi,21.060,0.7585,cuda:Tesla T4
+fleurs_0036,16k,mms,bishkek benn setlukat wax nanu ni day xalaat ci tolluwaay yax ndém ay kureelu nit yu bari ci mbedd bi di yàq jaa yi ak njaay yi,16.920,0.5552,cuda:Tesla T4
+fleurs_0037,16k,mms,ci suufu maria la gëna woyo fe gëna dijj ci kaw plato yi,6.600,0.2354,cuda:Tesla T4
+fleurs_0038,16k,mms,dafa melni bay yi nekk ñoo nekkoon mala yuñuy jëkka yar ci lu jëge 200t ci ginna ci montani zaros bu iran,9.960,0.2918,cuda:Tesla T4
+fleurs_0039,16k,mms,ci ñaari ayu bedon americain yi ak soldaaru frie french wallu nañu sowu france te jal ci alumam,16.680,0.5366,cuda:Tesla T4
+fleurs_0040,16k,mms,mortel wat na ci pëlum consey negandiku provincial electoral consul sep bu bées bu juroom ñetti way bock dem,17.880,0.5710,cuda:Tesla T4
+fleurs_0041,16k,mms,marté liwaat na ci palum consey négandiku provisional elektoral counsil bu bées ci juróom ñenti woy bokk demb,21.000,0.7526,cuda:Tesla T4
+fleurs_0042,16k,mms,ci atum 1991 yokon nano libu barawiwu wuralii addina bi am ndax daggafu suufu deserbe,19.080,0.6134,cuda:Tesla T4
+fleurs_0043,16k,mms,ci atum 1900 yoxon nañu limu barab yu wóorandi ci addina bi am ndax dankafu suufu deseer bi,14.040,0.4664,cuda:Tesla T4
+fleurs_0044,16k,mms,ci atum 199 yokkoon nañu limu barab lu wóora di wóorandi yi addina bi am ndax dankaaf suufu deser bi,20.880,0.7600,cuda:Tesla T4
+fleurs_0045,16k,mms,lu gëna bare ci janguwu jëkk ya dañuy jàpp guddi feetu pak ci samdi guddi ci bir wekendu pack ak mboolo wa gem bi yenn saay di ndoxel ci ay guddi ngir ndekkeluku crista bi,31.680,1.1943,cuda:Tesla T4
+fleurs_0046,16k,mms,li tukki ci saytu di ñaawlu na lool lu ëmb bolitik njiit ci wàllu iraq mi ngi sàkku si ñu soppi ci lu gaaw ñi jiite,14.040,0.4734,cuda:Tesla T4
+fleurs_0047,16k,mms,bbiñu gënt mitti xamlena ni apple xamlewoon nako ci yeneen 34 xew-xewi tangaay buñ ci doole bi këru liggéeyukaay bi di wooye ñakka sariyé,27.000,0.9550,cuda:Tesla T4
+fleurs_0048,16k,mms,xalaat yi dañuy delloo xool lal moo nekk ci yenn ay nit yileen tax bëgg luñu def ak lan ci àdduna bi moo mëna tax ñu def wala baña def yenn yi,35.940,1.4196,cuda:Tesla T4
+fleurs_0049,16k,mms,"li ko dalee 1966 ba tay ji sunderbans darab la buñu jagleel rab yi te léegi warna am lu toll ci 4005g royal yu bengali ak lu toll ci 30,000 kewel yu am ay tupp-tup ci gox bi",25.200,0.8553,cuda:Tesla T4
+fleurs_0050,16k,mms,ay wax ci saxaar bi ci catalan doŋg la am waye ab jaxaso yuñu waajul waxul lenne ci bir làq yu bari box ci español angale nasaraan arab ak saponé,15.720,0.5487,cuda:Tesla T4
+fleurs_0051,16k,mms,ay wax ci saxaar bi ci katalan dong la am waaye ay jaxe soo yuñu waajul wax nanu leen ci biir ci làkk yu bari bokk ci español angale nasaraan arab ak sapone,23.460,0.8684,cuda:Tesla T4
+fleurs_0052,16k,mms,ci tuxi baar ak bëgal xol bu tém si bu wax na ni fotogaraf bi moo taxawal autom ci benen watu yoon wu mag wi ci secluvédaba noppi bëggoon na ko foto ci bërëb polisier yi di taxaw laata muy jéggi tali bi ba noppi dem yoonam loolu moo waral polisier bu kaliforni bi taxawal autom yi ñaari yoon ngir may ko mu jeggi dem dellu si,35.940,1.4237,cuda:Tesla T4
+fleurs_0053,16k,mms,ci tuxi baar ak bëggal xol bu téms yi bu wax na né fotograf bi moo taxawal autoom ci benen wetu yoon wu mag wi di sepulveda ba noppi bëggoon ko foto ci bërëb bi polisier yi di taxaw laata muy jéggi tali bi ba noppi dem ñoonam loolu moo waral polisiee bu californii bi taxawal auto yi ñaar yoon ngir may ko mu jéggi dem dellu si,27.720,0.9949,cuda:Tesla T4
+fleurs_0054,16k,mms,situ xibaar ak beggël xol bu tmzd bu waxna ni fotograf bi moo taxawal atom ci benn wetu yoon wu mag wii di sepulveda ba noppi beggoon ko foto ci barab bi polisieer yi di taxaw laata muy jéggi tali bi ba noppi dem yoonam loolu mo waral polisieer bu californie bi taxawal auto yi ñaari yoon ngir may ko mu jéggi dem dellu si,37.200,1.3951,cuda:Tesla T4
+fleurs_0055,16k,mms,ndax toppa gara fiiw samarin bi gaawaay bu mbir yi di am buñu boole ci yeen pakk yi ak kuran bu gaaw ci ndox yu xout yi mën na ci formew,19.260,0.6135,cuda:Tesla T4
+fleurs_0056,16k,mms,anamu meteo yu jeggi dayo ñooy baat yiñuy faral di jafandiko ngir wax jafe-jafe ak lorange yi ñu mëna def ci ñit ñu koy dund,19.440,0.6336,cuda:Tesla T4
+fleurs_0057,16k,mms,anamu metewoo yu jeggi dayo ñooy baat yi ñuy faral di jëfandiko ngir wax jafe-jafe ak lorange yi ñu mëna def ci nit ñi koy dundu,17.820,0.5800,cuda:Tesla T4
+fleurs_0058,16k,mms,sokolaa bu tàng bi dafa weesu yu bel ci tigle ndoxu firri dañoo seer waaye dañoo neex lool,15.540,0.5537,cuda:Tesla T4
+fleurs_0059,16k,mms,sokola bu tàng bi dafa weesu yu belsik digle ndoxi firiw yi daañoo seeruwaiy dañoo neex lool,11.520,0.3891,cuda:Tesla T4
+fleurs_0060,16k,mms,xaley àll bi mën nanu mus leen sàkku wala ñu toroxal leen laata ñu leen di bàndone wala ñuy daw,25.260,0.8613,cuda:Tesla T4
+fleurs_0061,16k,mms,xali àll bi mën nañu leen mbus leen sàkku wala ñu toroxal leen lata ñu leen di bàndone wala ñuy daw,11.760,0.3897,cuda:Tesla T4
+fleurs_0062,16k,mms,xale àll bi mën nañu mous leen sàkku wala toroxal leen laata ñu leen di bàndone wala ñuy daw,11.880,0.3922,cuda:Tesla T4
+fleurs_0063,16k,mms,ndoxu supamé sopeeku na melo kan des na ci naan la sit alkallin simiki bi mel,12.480,0.4010,cuda:Tesla T4
+fleurs_0064,16k,mms,ci archipelagos ak dëkk yi sox lawogal,6.540,0.2294,cuda:Tesla T4
+fleurs_0065,16k,mms,bu njëkk ci j20 00 ak juro ñet digle yimu def mooy ab jëf bu ak ànd ak pelo war nañu ko def bala at mijiee ngir wëra jàllukaay iraq yi ci song xare yi te indi waat jiko ci wàll diplomasi ak dëkkandoo,25.680,0.9729,cuda:Tesla T4
+fleurs_0066,16k,mms,loolu la scientifique di wax naan mbir yi lëndëm dañuy laay u lëndm nu yeneen mbir yila lante,21.780,0.7725,cuda:Tesla T4
+fleurs_0067,16k,mms,gëskatu yu université bu princeton ci réewu états-uni ak yu uniwersité bu ëbsala ci suède wax nañu ni amna ay xeet yu bees yu magg ci diiru ñaari generasion kese naam anam wimu ame moo gëna yagg ndax mën gi am ci diggante pinson indemiqe bu darwin gos pisa yu am doole ak cactus immigré penson gos pisa conyrastric,40.320,1.4846,cuda:Tesla T4
+fleurs_0068,16k,mms,ngayndé yi noy xetu mous yi gëna bëgg mboolo seeni mbottaaya ngi tud gem sa bopp,11.340,0.3852,cuda:Tesla T4
+fleurs_0069,16k,mms,nekk si ko benn ci tund ci bër ganaaru makka kaaf bi dafa sori addina,10.140,0.3009,cuda:Tesla T4
+fleurs_0070,16k,mms,misiku pyramid ak limieer buñuy wone mooyi mbir yu gëna am solo ci diiwaan gi ngir xalé yi,13.200,0.4694,cuda:Tesla T4
+fleurs_0071,16k,mms,barab yaatu bu gëna jëge beej ginaar ñoo gëna newle ay nit te yenn yi amul ñu sax nit yu fa dëkk,12.240,0.3990,cuda:Tesla T4
+fleurs_0072,16k,mms,duni hong kong yi ñoo jox bére bu hong kong turam te nekk bére buy tukkikat yu bari taamu,15.780,0.5668,cuda:Tesla T4
+fleurs_0073,16k,mms,duni hong kong yi ñoo joxe berebu hong kong turam te nekk berëb bu tukkikat yu bari taamu,12.000,0.3962,cuda:Tesla T4
+fleurs_0074,16k,mms,lu ëpp ci gis-gisu ndawarteel xarala day seddu ñaari xalaat ni jëm kanam xarala ci boppam day topp benn yoon di nekk lool ci kaw xalaatu aada wala polotik te xarala ci boppam am na doxaliin ci nekkiinu nit yi ci ladul weeru ci nekkiinu nit yi,34.920,1.3220,cuda:Tesla T4
+fleurs_0075,16k,mms,ci lu ëpp ci gis gi su ndawatel xarala day seedo ñaari xalaat ñi jëm kanamu xarala ci boppam day topp benn yoon bu nekk lool ci kaw-xalaatu aada wala politik te xarala ci boppam amna doxalin ci nekkinu nit ñi ci ludul weeru ci nekkiñu nit ñi,25.260,0.8707,cuda:Tesla T4
+fleurs_0076,16k,mms,lu limu ross bi genné tuuti biddéew bi ak yar ci magnétik melokaan di ñakka yëngu,17.820,0.5865,cuda:Tesla T4
+fleurs_0077,16k,mms,garab yi dañuy gëna rafer suñu nekke ci seeni diiwaan bu naturel noonu lañu resistee ci lendi jéema dindi benn spacmen kese,16.800,0.5734,cuda:Tesla T4
+fleurs_0078,16k,mms,garab yi dañuy gëna rafer suñu nekkee ci seen diiwaan bi natiral ñoonu lañ ñi resistee ci lenñili jëma dindi benn espesimen kese,11.400,0.3902,cuda:Tesla T4
+fleurs_0082,16k,mms,ay joge nalom ay joge ñaaleen ci bare tamit defoon nanu benn njaal ngir luna,13.440,0.4723,cuda:Tesla T4
+fleurs_0083,16k,mms,wallukatu làkk yu mujjéy nañu fay làkk bi ci tak1 yu toxtal 35m ci ngoon,22.860,0.7805,cuda:Tesla T4
+fleurs_0084,16k,mms,waxcaan yi li ko waraloon mooy cow li ci depensé yi aaju ci ndimbal ak defara ganaw uragan katarinan bi nga xamne ne ay conserwatër duppe nañu ko ci ay toñ pexem bush ngir nuwel orlean,19.080,0.6302,cuda:Tesla T4
+fleurs_0085,16k,mms,neñ ju réef ñaari xeeti jën faay nañu te yeneen ñaar seen bakkan mo ngi ci xotu garte boole ci jënd bu am ganaawam gi jog,21.600,0.7872,cuda:Tesla T4
+fleurs_0086,16k,mms,doonte dafay nekk ab melookaan bu jubbadi anam bi gëna baax ngir deggoo càppari mooy batay ci sa doxalin bi gën di jëfe niki nit ku yaru lool loolu dafay yombal bu baax dem ak dikk yi,18.480,0.6284,cuda:Tesla T4
+fleurs_0087,16k,mms,donte dafay nekp ab meloom kàn bu jubadi anam bi gëna baax ngi degool càppari mooy ba tey ci sa doxalin ba bi gën di jëfe niki nit ku yaru lool loolu dafay yombal bu baax dem ak dikk yi,18.420,0.6254,cuda:Tesla T4
+fleurs_0088,16k,mms,mën na am yeneeni maria ci wetu poos bi ndax kuruut bi moo gëna sew dina gëna yomb su safara walkan bi yéegoon ci kawu ët,18.180,0.6230,cuda:Tesla T4
+fleurs_0089,16k,mms,mën na am yene ni maria siwe tub pos mi ndax kurut bi moo gëna sew gina gëna yomb su safara volcaan bi yeggoon ci kaw ëtt,13.560,0.4729,cuda:Tesla T4
+fleurs_0090,16k,mms,benn bomb kalaténa si b gono noor bu mag bi benn bomb kalaaténa si bi tibbiro goro noor bu mag bi,12.960,0.4701,cuda:Tesla T4
+fleurs_0091,16k,mms,bénn bomb kalaté na ci biti biro goronoor bu mag bi,8.520,0.2893,cuda:Tesla T4
+fleurs_0092,16k,mms,lu yeex ci gaawu njiiti réewwuy amerig donald trump ci ab wax bumu wax jaare ko ci sekreteeru taskatu xibaar bi yëglena takk der waa amerig yi dina ñu gën riñ gën syri,22.860,0.7832,cuda:Tesla T4
+fleurs_0093,16k,mms,ay coppite rekk ci bërëb bumu cosaano mën nañu leen toxal ci ay xale fekk ni coppite yi feneen mën nañu jur faatuk bërëb wala feebaru kanser,21.540,0.7939,cuda:Tesla T4
+fleurs_0094,16k,mms,ay coppite rekk ci bërëb bumu cosaan men nañu leen toxal ci ay xale fik ni coppite yi feneen mën nañ jur faatuk bërëb wala feebaru canser,21.600,0.7920,cuda:Tesla T4
+fleurs_0095,16k,mms,jannu géej moo doon noon rabbkat bu gëna xarañ ci rabu àll yi ci jamonoon ko ndagalul dara xana yeneen jannu géej yi,11.400,0.3942,cuda:Tesla T4
+fleurs_0096,16k,mms,natalkat yi natal nañu berep bi ak benn jigéen bu mag bimu soxla wanak wi buum nanu mendosa,15.720,0.5695,cuda:Tesla T4
+fleurs_0097,16k,mms,nataalkat yi natal nañu bereb bi ak benn jigéen bu mag bimu sox la wanak wi buum nañu mendosa,14.040,0.4806,cuda:Tesla T4
+fleurs_0098,16k,mms,feebar bi ay baam xuux ñoo koy joxe yoo yi ñoo koy jox ndig gi,7.320,0.2563,cuda:Tesla T4
+fleurs_0099,16k,mms,febar bi ay mbaam kuux ñoo koy joxe yooyu ñoo ko jox nit ni,9.480,0.2904,cuda:Tesla T4
+fleurs_0100,16k,mms,fewar bi ay mbam xux ñoo koy joxe yoo yi ñoo koy jox nit ñi,8.040,0.2858,cuda:Tesla T4
+fleurs_0101,16k,mms,ni weer wi amee doole ci kaw suuf ba yëkkati géej yi noonu layt milikiwey bi amee doole ci galak ci salitarius,13.440,0.4728,cuda:Tesla T4
+fleurs_0102,16k,mms,limu nit yi teewoon yaatuwoon na ba ñepp mënu ñu woonna téewe dej bi ci snt peter square,10.800,0.3826,cuda:Tesla T4
+fleurs_0103,16k,mms,limu nit yu teewoon yaatu woon na ba ñépp mëna ñu woona téweye dëj bi ci saint peters squares,15.420,0.5601,cuda:Tesla T4
+fleurs_0104,16k,mms,amna atom yoo xam ni seeni noiyo duñu taxaw benn barab soo leen laalee tuuti wala nga bañ leen laal ñu tàkkaloo,14.760,0.4878,cuda:Tesla T4
+fleurs_0105,16k,mms,loolu dina doon mbir bu baax ci ñi bëgga gis duñuy woy oroboreaal ndax asamaan si dafay lëndam guddi ak bëcce,10.860,0.3800,cuda:Tesla T4
+fleurs_0106,16k,mms,loolu dina doon mbir mu baax si ñi bëgg gis liñuy woowee orore boreyaal ndax asamaan si dafay lëndëm guddi ak bëccëk,14.460,0.4900,cuda:Tesla T4
+fleurs_0107,16k,mms,yenn pàcc yu bari ci batima bi dañu leen tabaxaat ngir may ñi fi ñëw di siyaare ñu gëna mën na xam liy seen cosaan,17.280,0.5836,cuda:Tesla T4
+fleurs_0108,16k,mms,yenn pacc yu bari ci batimaal di dañu leen tabaxaat ngir may ñi fiy ñëw di siyaare ñu gëna mëna xam liy seen cosaal,17.880,0.5958,cuda:Tesla T4
+fleurs_0109,16k,mms,waa egypte ñoo ko tabax ci ñetteelu xarnu lu jiitu gsé pyramide bu mag bi nekk na benn ci tabaxi pyramide yu gëna gudd ñu defar ko ngir sargal fyrawna bu gënn àddina,20.520,0.7564,cuda:Tesla T4
+fleurs_0110,16k,mms,lii nuruna lu doywaar ndax adduna bi melul ni luy dox wala,10.680,0.3799,cuda:Tesla T4
+fleurs_0111,16k,mms,li niru na lu doywaar na adna bi mélul ni luy dox wala,7.620,0.2606,cuda:Tesla T4
+fleurs_0112,16k,mms,kon dafa melni daan si dugaloon not bi nikki ab etiket kese,7.800,0.2776,cuda:Tesla T4
+fleurs_0113,16k,mms,otawa mooy dëkk bu gëna rafet ci kanada payub réewu ñaari làkk ak galerie ak musee yuy wone demb ak taayu kanada,16.440,0.5889,cuda:Tesla T4
+fleurs_0114,16k,mms,otawa mooy dëkk di gëna rafat ci kanada payub réewu ñaari làkk ak ay galerie ak musee yuy wone demb ak tayu kanada,15.120,0.5041,cuda:Tesla T4
+fleurs_0115,16k,mms,otawa mooy dëkk bu gëna refer ci kanadapb ci kanadalaq ak galari ak musé yuy wane demb ak taayu kanada,23.640,0.8850,cuda:Tesla T4
+fleurs_0116,16k,mms,amna ay reportaage ci tele bi yuy wone saxaar su weer yu bawoo ci usin bi,16.500,0.5883,cuda:Tesla T4
+fleurs_0117,16k,mms,amna ayroportal ci tele yu one sxasu werb ci usiin bi,16.560,0.5924,cuda:Tesla T4
+fleurs_0118,16k,mms,xibaar amoon na ginaaw bi trump waxtaani ak njiitu réewu turqi recep tayib erdogan ci telefon ba noppi,13.020,0.4688,cuda:Tesla T4
+fleurs_0119,16k,mms,xew-xew jawuji bu jafe ci di wanu ak moyo àndak ngeloon denu taw galaas ak pusieer bu bari,14.220,0.4773,cuda:Tesla T4
+fleurs_0120,16k,mms,groenland bariwul woon waaye dëkk ci taaryik skandinave ñoo ngi wax ni eriq le ruge dañu ko toxal ci iseland ngir faat bakkan bimuy tukki ci soowu ci la gis groenland dal di ko tudde groenland,23.940,0.9076,cuda:Tesla T4
+fleurs_0121,16k,mms,groenland bariwul woon waay dëkk ci taarix skandinave ñoo ngi wax ni eriq la ruge dañu ko toxal ci iseland ngir faat bakkan bimuy tukki ci soowu ci la gis groenland dal di ko tudde groenland,27.600,1.0157,cuda:Tesla T4
+fleurs_0122,16k,mms,echafodag nekkul pexem jang waaye ndimbal la buy jàppale képp kuy jàng xam xam lu melni jëfandikoo mbooleem jëfukaay ordinatër yu bees wala door porogaram yu bees,16.440,0.5883,cuda:Tesla T4
+fleurs_0123,16k,mms,echafodage nekkul pexem njang waaye ndimballa buy jàppale képp kuy jàng xam-xam lu melni jëfandikoo mboolem jëfukaay ordinatër yu bees wala door porogaram bu bees,20.760,0.7800,cuda:Tesla T4
+fleurs_0124,16k,mms,di nekk ci xeer yi mengok nakk yinu gis ci saawu mala yi were di buñu ko méngale ak hespektroscopi fter,16.140,0.5806,cuda:Tesla T4
+fleurs_0125,16k,mms,bloging ab jumtukaayla buy xalaabloo ab lakaloo te ñaax ndongo yi ñu yokk seeni njàng ba rom bu bis yuñu daan faral duy jàng,16.380,0.5945,cuda:Tesla T4
+fleurs_0126,16k,mms,yeneen tannef yi bokk na ci nataal bigan njiit sinematogarafi westi yi defaru film yi misik piire yi njuref defar defar ab dëglu boole ay deglu ak ekaraan piire,19.320,0.6258,cuda:Tesla T4
+fleurs_0127,16k,mms,sammleen barab bi mu kenn fi bind ay graffiti wala mu am lumu fi xatim,9.540,0.2954,cuda:Tesla T4
+fleurs_0128,16k,mms,sammleen barab bi bu fi kenn bind ay graffiti wala mu am lumu fi xaatim,10.080,0.3035,cuda:Tesla T4
+fleurs_0129,16k,mms,samm leen barab bi bu fi kenn bind ay graffiti wala mu am lumu fi xaatim,7.980,0.2854,cuda:Tesla T4
+fleurs_0130,16k,mms,soo tamul dawal ci yoonu kawga jëlal say motuwaay fotollu pant yuk aw yoon yu sew jàddukaay yu sew ñoo fa ëpp,15.360,0.5066,cuda:Tesla T4
+fleurs_0131,16k,mms,soo tamul dawal si yoo nik kawga jëlal say matuwaay fotollu pent yug aw yoon yu sew jàddukaay yu sew ñoo fa ëpp,15.300,0.5038,cuda:Tesla T4
+fleurs_0132,16k,mms,siwikisasion benn cosaan la buñu seddale ci gurubu nit yu bari yu dëkk te liggée yendoo ci ab kooparatif aw askan,17.880,0.5981,cuda:Tesla T4
+fleurs_0133,16k,mms,mbalit yi amoon nañu solo ngir defar ay baangu suuf ak ay tefes yu doon nekk dëkkuwaay mala yi,11.640,0.3944,cuda:Tesla T4
+fleurs_0134,16k,mms,ku nekk dafay dugal loxoom ci sosiyete te jëfandikoo kureelu demak dikk daanaka ku nekk dafay ñjaxtu ci kureelu demak dikk yi,15.600,0.5742,cuda:Tesla T4
+fleurs_0135,16k,mms,ci besam yu njekk xewaare gi wone nanu ko ci rajo gi ci lënd gi rekk togi net rajo ab dalu web bu aajo wax rajo,20.880,0.7902,cuda:Tesla T4
+fleurs_0136,16k,mms,liweesu xew-xew alar ba carpanedo bokk na ci ñaari rawante kenn parkenn ci sampionaa yi,10.440,0.3790,cuda:Tesla T4
+fleurs_0137,16k,mms,liweesu xew-xewu alarba carpenado bokk na ci ñaari rawante kenn parkenn ci shampionar bi,13.020,0.4744,cuda:Tesla T4
+fleurs_0138,16k,mms,pon bi jàpp nanu ne dina ko ubbi ci weeru setambar 2017 suwa duwan bu bresil fi ñuy taxaw pare,14.220,0.4802,cuda:Tesla T4
+fleurs_0139,16k,mms,defile batiman buy defar liñ orizon bu hong kong dañ ko mengale ab rëd bu weñ bi teewaayu ndoxi poñ bu victoria feeñal,18.300,0.6316,cuda:Tesla T4
+fleurs_0140,16k,mms,defile batima buy defar liñ horizon bu hong kong dañ ko mengaleek ab rëdd bu weeñ bi teewaayu ndoxi ponk bu victoria feeñal,16.260,0.5905,cuda:Tesla T4
+fleurs_0141,16k,mms,internet dafa boole ay mbiri jokko mboolo ak nit ak nit kese,9.180,0.2910,cuda:Tesla T4
+fleurs_0142,16k,mms,keeru ayti bi ngir yoon ak ax ak yalleef won na ay gast yuy digal ak deru nepal yu in yi ñoo indi feebar bi ci aiti te yegu na ko,26.520,1.0212,cuda:Tesla T4
+fleurs_0143,16k,mms,polisiyon bu ndaw ci jamono bu neex bi du xeetu galankoor bi muy am tey dañoo faral di nekk ci dëkk yi wala ci kampis yi moo gëna yombu jot kë tabax yu am leek yi,17.700,0.6034,cuda:Tesla T4
+fleurs_0144,16k,mms,polisiyon bu ndaw ci jamona bu neex bi du xeetu gàllaañ koor bimu am tey dañoo faral di nekk ci dëkk yi wala ci campis yi moo gëna yamb jokk tabax lii ab leoge,22.740,0.7979,cuda:Tesla T4
+fleurs_0145,16k,mms,làkkuwaa itaalie neex na tamit làkk buñuy liggéey ci nguur gi jëfandikoo lu bari wante la tan moom lañuy jëfandiko yenn saay ci xew xew diina yi,14.220,0.4823,cuda:Tesla T4
+fleurs_0146,16k,mms,ñaari at ba xare ba jeexe ñi faroon bu njëkk ñoowal ba tiku nekk ay noon te xare bu amul xeex tambali,12.780,0.4162,cuda:Tesla T4
+fleurs_0147,16k,mms,jitu california ano coisé neguere bidina benn téere buy tere jaay wala luwe xale yi ay poowu wideo yu soxor,11.520,0.3970,cuda:Tesla T4
+fleurs_0148,16k,mms,njiitu california arnor scuerzeneger bind na benn téere buy tere jaay wala luwe xalé yi ay powu widewo yu soxor,13.560,0.4812,cuda:Tesla T4
+fleurs_0149,16k,mms,naam amna benn ñakk buñ gis ni mën na wàññi limu ñiy faatu ci ebola ba leegi amul benn garab bu ñu gis ni mën na faj ñi am feebar bi,16.800,0.5838,cuda:Tesla T4
+fleurs_0150,16k,mms,kalaana buñu ndàngu bu barsalmoy katalañ ak español lu toll ci genn wàllño soppa wax katalañ lu ci ëpp dañ naañ ko ci ku nekk ci yoon dëgna español,30.840,1.2208,cuda:Tesla T4
+fleurs_0151,16k,mms,bomb fisiyon bi dafay dox ci luñuy jàpp ci defay soxla energie ngir boole ak nikleire ak y proton ak netron yu bari,12.540,0.4107,cuda:Tesla T4
+fleurs_0152,16k,mms,duval mi am jaba te am ñaari doom yu mag joxul mileer impresion bu baax ci luñu ko lekkale woon ak istwire bi,11.880,0.4062,cuda:Tesla T4
+fleurs_0153,16k,mms,bërëb schengen dé moo ngi dox mélni bénn réew ci noonu,6.840,0.2496,cuda:Tesla T4
+fleurs_0154,16k,mms,bërëb cangente moo gendi ndox mélni benn réew ci nooni,10.320,0.3695,cuda:Tesla T4
+fleurs_0155,16k,mms,nit ñi mën naño baña xaarwaa ji te diko xam am na solo ci tukkikat yiy nibbi ci,12.240,0.4123,cuda:Tesla T4
+fleurs_0156,16k,mms,siin bu yagg bi benn anam la amoon ngir wone ay diir yu wuute tolluwaayi bu nekk ci siin wala njaboot bu nekk buwaar bi dinasti bu wuutek yeneen yi la,21.060,0.7968,cuda:Tesla T4
+fleurs_0157,16k,mms,léegi nit ñi dañuy bind ay bataaxal ci ay ecran ordinatër te ba ña jege ab daggukaay,12.660,0.4179,cuda:Tesla T4
+fleurs_0158,16k,mms,leegi nit ñi dañuy bind ay bataaxal ci ay ecran ordinatër te ba ña jege ab daggukaay,9.960,0.3011,cuda:Tesla T4
+fleurs_0159,16k,mms,sultan bu marok dafa defaraad dëkk bi neddaaru ibadaay ya te jaaykat wa espaañ joxoon ko turu kasablanca ñu defar foofu ay barabu jënd ak jaay,20.880,0.7911,cuda:Tesla T4
+fleurs_0160,16k,mms,sultan bu marok dafa defaraat dëkk bi ne daaru i baadiya te jaaykat waa espaañ joxoon ko turu kasa blanca ñu defar foofu ay berebu jënd ak jaay,18.120,0.6389,cuda:Tesla T4
+fleurs_0161,16k,mms,sultan bu marok dafa defarat dëkk bi ne dalool bari baatiya te jàngatwaa espaañ yi joxon ko turkaza blanka ñu defa fofu ay barabu jënd ak jaay,21.240,0.7927,cuda:Tesla T4
+fleurs_0162,16k,mms,traflik flow mooy jangum yëngu yëngu dawa makat yi ak woto yi ci digante ñaari tomb ak lëkklo binu def ci seeni biir,13.080,0.4744,cuda:Tesla T4
+fleurs_0163,16k,mms,trafic flo mooy njàngum yëngu-yëngu dawa makat yi ak woto yi si digante ñaari tom ak lëkkloo bi ñuy daf ci seen biir,9.840,0.3052,cuda:Tesla T4
+fleurs_0164,16k,mms,soo bëggee jege jëf ji dina laaj nga tee la jog ngir am ab camping bi ngay dal bu jege misik bi,11.580,0.3921,cuda:Tesla T4
+fleurs_0165,16k,mms,soo bëgge jege jëf ci dina laaj nga teela jokg ngir am ab camping bi ngay dal bu jege mésik bi,14.280,0.4921,cuda:Tesla T4
+fleurs_0166,16k,mms,ba gàngande bi xewe gipson yobb nanu ko lopital wante da mujje ñakk bakkanam diir bu yàggul bamu eggee,13.200,0.4820,cuda:Tesla T4
+fleurs_0167,16k,mms,jimdem tukki ciy dëkk yi bari payum tax mën nañu fa sa kanale xaalis ci beneen anam ndax sangarasi ak cigarete si fala gëna yombee,21.900,0.7657,cuda:Tesla T4
+fleurs_0168,16k,mms,nim dem tukki ci dëkk yu bari payum tax mën nañu fasakanalee xaalis ci beneen anam ndax sangara si ak sigarete si fala gëna yombe,16.200,0.5870,cuda:Tesla T4
+fleurs_0169,16k,mms,parti yorngori ak bi di organisasion popilaire di sud west africains wapo ñoo jër raaw gaddu gisi eleksiyoŋ yi ñuy fale depute,13.680,0.4895,cuda:Tesla T4
+fleurs_0170,16k,mms,berebu plitris lays national nekk na àll lool rawatina ak ay xeetu garab yu bari yu melni yu àll yi ak yu naat yi,19.500,0.6521,cuda:Tesla T4
+fleurs_0171,16k,mms,tàggat yaram yi gëna siiw ñooy footbal basketball velloyball wata poulo skrim rugby coursu velo hokey ci glac roler hookey ak coursu auto f 1,18.720,0.6497,cuda:Tesla T4
+fleurs_0172,16k,mms,taggar yaram bi gëna siiw ñooy footbal basketball volletball gwato pollo skrim ruadby couurs welo oké ci glas rollohoke ak curs ci auto f1,21.300,0.8019,cuda:Tesla T4
+fleurs_0173,16k,mms,aristot benn xalaatkat neen lépp lo gis amna benn wala lu ëpp ñetti yeef yuñu ko defare suuf ndox ak safara,16.200,0.5900,cuda:Tesla T4
+fleurs_0174,16k,mms,batey ci bëj-gannaar dem leen xooli sankitiyeer bu mag bi ci nortrdam deffaatima sankitiyeer barab bu kemaane bu mariama feeñ te ñu xam ko ci addina bi yépp,27.120,1.0277,cuda:Tesla T4
+fleurs_0175,16k,mms,batay ci bët gannaar dem leen xooli sanctiyeere bu mag bi ci nortrdam de fatima barab bu kémane bu mariama feeñ te ñu xam ko ci addina bi yépp,17.700,0.6039,cuda:Tesla T4
+fleurs_0176,16k,mms,"amul benn add buñu def ci tsunami buy waaja ñëw buñu sukondikoo ci agence de geophysikue bu jakataa kenntu amal benn addu ci tsunami ndax jee ji jegul yegul ci doole 6-,5",27.360,1.0328,cuda:Tesla T4
+fleurs_0177,16k,mms,nit ñi war nañu xam yëfu chimi lu melni wurus xaalis ak arminion ci jamono yu yàgg ndax yiy mën na tax ñu gis ko ci natir bi ci nelokaan yu yomb te dafa nekk ay yëf yu yomb gas ak ay jumtukaa yu yàgg,30.480,1.0678,cuda:Tesla T4
+fleurs_0178,16k,mms,kiritku liberal ci luñuy jéema defaraat jublu na ci sargal deggo yi ci ay nit yuy sooga xam washington,17.040,0.5976,cuda:Tesla T4
+fleurs_0179,16k,mms,dir pyramid bi ci giza dong mo taxaw ba tey,5.580,0.2168,cuda:Tesla T4
+fleurs_0180,16k,mms,grek pyramid bi ci seza dong moo taxaw ba tey,5.280,0.2109,cuda:Tesla T4
+fleurs_0181,16k,mms,alatal dem def ski nduruna ax doxanto,6.600,0.2490,cuda:Tesla T4
+fleurs_0182,16k,mms,xalaatal dem def eski nduuru na ak doxantu,7.920,0.2919,cuda:Tesla T4
+fleurs_0183,16k,mms,ci dëkk yu bari ci itali uak ci desitu adduna rawatina ci poloñe ay roofon yu melni lanu defaroon nit yu bare gis leel,21.720,0.8045,cuda:Tesla T4
+fleurs_0184,16k,mms,ci dëkk yu bari xitali ak ci destu àdduna rawatna ci poloñ ay rong fok yu melni lañuy defa ron njir ñu bari gis leen,12.840,0.4638,cuda:Tesla T4
+fleurs_0185,16k,mms,mëna ñu gis dara ludul asamaan suleerte rafet ci kaw ak montan yu bari yunu wër tuuti ci adduna bi lañu mëna gis mba degg ci biir kaaf bi,14.940,0.5081,cuda:Tesla T4
+fleurs_0186,16k,mms,mënu ñu gis daral dul asamaan su leer te rafet ci kaw ay montañe yu bare yuñu wër puuti ci addina bi lañuy mëna gis mba degg ci biir kaaf bi,15.180,0.5108,cuda:Tesla T4
+fleurs_0187,16k,mms,ndax dunku dinosar bi amul wet gurey loolu ñu kay woowee rasis waye amul yeneen melokaanu dunku si kim ak mustas gëstukat yi gis nañu ni rasis ab mbir muy yoq ci biir la buy yeneen melokaan yi,27.240,1.0323,cuda:Tesla T4
+fleurs_0188,16k,mms,bayaalu weer wi ay xeer defaree ak puseer lañu ko kuus bu nekk ci biti weer wi lañuy woowee kurut,16.560,0.6050,cuda:Tesla T4
+fleurs_0189,16k,mms,bayaalu weer wi ay xeer defare ak puse lañ ko kuus bu nekk ci biti weer wi lañuy woowe kurut,13.440,0.4872,cuda:Tesla T4
+fleurs_0190,16k,mms,te walkat jëwuriñu bu njiitu bu singapour moo ko donni nuyu ak waxtaali ci njënd ak jaxe-jaxe ci mboolo yuy yeefitna ak lee sien long jiitu jëwuriñ ci singapour,24.720,0.8900,cuda:Tesla T4
+fleurs_0191,16k,mms,budey seetaat nga filmu national tager mën nga xalaat mi rëdd nañu ngataalu xeeywal ci ginaawu declaration ab independence declaration af independence,20.880,0.7957,cuda:Tesla T4
+fleurs_0192,16k,mms,curan yu sànniwat limu dellu yu vagg yela yuy yaq tefes bi li ci bari ci ay xeer yu ni mal,13.620,0.4900,cuda:Tesla T4
+fleurs_0193,16k,mms,jean carlo vicichella dafa pet kontroolu ndamaram te mujjee jeexa rawan temam buñuy sooga tambali,10.980,0.3960,cuda:Tesla T4
+fleurs_0194,16k,mms,gian carlo fi sichella dafa per kontoolu ndamaram te mujje jeexa rawan temam buñuy sooga tambali,11.400,0.4031,cuda:Tesla T4
+fleurs_0195,16k,mms,gian carlo vicichera dafa pert kontroolu ndaamaram te mujje jeexal rawanteewam bi ñuy sooga tàmbali,15.000,0.5073,cuda:Tesla T4
+fleurs_0196,16k,mms,auto bi ci boppam yóbb nañ ko fu sori ak siden bi ci booru midi séemté ci bénn fan bi,9.660,0.3046,cuda:Tesla T4
+fleurs_0197,16k,mms,nejte gayde yi melni bu ay segg wala ay xaj wala yi niro ak gayde yi waaye du yeneen muus yu mag ye ci jef ak bu baax ak seen yi njàpp,19.320,0.6396,cuda:Tesla T4
+fleurs_0198,16k,mms,finland ab jëmukaay bu mag la ci wallu gaal suufyi junni dex yi am na ay junni dun tamit ci dex yi ak ci boori arcipelagos,17.160,0.5909,cuda:Tesla T4
+fleurs_0199,16k,mms,finland ab jëmukaay bu mag la ci wallu gaal suufi junni dex yi amna ay junni dun tamit ci dex yi ak ci boori archipelagos,15.060,0.5080,cuda:Tesla T4
+fleurs_0200,16k,mms,mu dell wax ni kenn waruleena won wax ñu nangu jël ay dogal yu weesu seen mën mën seen kàttan ak wareef,10.620,0.3838,cuda:Tesla T4
+fleurs_0201,16k,mms,mu dellu wax ni kenn warul leen woon wax ñu nangu jël ay dogal yu weesu seen mën mën seen kàttan ak wareef,15.720,0.5805,cuda:Tesla T4
+fleurs_0202,16k,mms,dañel la tañ benn boroom xamxamu yenn ci feebar bi wax nana ni saytukatu jàmm yi ñu ëndi feebar bi,11.160,0.3988,cuda:Tesla T4
+fleurs_0203,16k,mms,dañal lantañ benn boroom xamxamu un ci feebar bi wax nani say tukatu jàmm yi ñoo indi feebar bi,16.800,0.5927,cuda:Tesla T4
+fleurs_0204,16k,mms,ci mujjëntérga ñoom tox nañu yàmbaa ci bërëb bi te théaatr bi ci boppam di doolel nit yi ñu ànd ci ak ñoom,19.320,0.6373,cuda:Tesla T4
+fleurs_0205,16k,mms,next gen ab jumtukaay la bu faa wax ne dina may fafalndaw yi daw yoon yu bariwul te sàkkanal ay milliyong galon wukerosen ak mu nekk te wàññi geneen carbon,24.960,0.8998,cuda:Tesla T4
+fleurs_0206,16k,mms,nexgen ab jumtukaay la bu haa wax ne dina may fafalnaaw yi daw yoon yu bariwul te sakanal ay milioŋg galoon wu kerosen at mu nekk te waññi ginnee carbon,22.800,0.8124,cuda:Tesla T4
+fleurs_0207,16k,mms,nexgen ab jumtukayla bu faa waxne dina may fafalnaaw yi daw yoon yu bariwul te sa kanal ay miliong galon wu kerosen at mu nekk te wàññi gennee carbon,24.600,0.8961,cuda:Tesla T4
+fleurs_0208,16k,mms,ci benn xaatu spekr bi dañuy soppe ko doon nit kuñu mënul xamme buy yeeg ni moom dafa wara soppi lëpp lu ekipam bi def te def ko yëfu boppam,14.820,0.5088,cuda:Tesla T4
+fleurs_0209,16k,mms,ci beneen xaatu spektre bi dañuy soppeeku doon nit ku ñu mënul xamme buy yegg ni moom dafa wara soppi lepp lu ekip bi def te def ko yefu boppam,20.820,0.8025,cuda:Tesla T4
+fleurs_0210,16k,mms,nataal yi woon nañu ko ci pyramid ak pyramid yu wuute leeral nañu ko,8.520,0.2971,cuda:Tesla T4
+fleurs_0211,16k,mms,natal yi won nañu ko ci pyramid ak pyramid yu wuute leeral nañu ko,8.520,0.2983,cuda:Tesla T4
+fleurs_0212,16k,mms,amna nit ñu yaakaar ni waxoon na degg wante nit ñu bari yaakaaru ñu loolu muy jànt bi dafay wee suuf si boole ci jànt bi ak yeneen bi déew yi,18.420,0.6490,cuda:Tesla T4
+fleurs_0213,16k,mms,buro saytu gu jàmb ci note marianas wax nane amul woon lenn yaqute buñu xamle ci réew mi,10.500,0.3863,cuda:Tesla T4
+fleurs_0214,16k,mms,senatër bi nekk ni ak sox na njiitu réew mu arsentin fernandes de kitchner yëgle na demb ci ngoon ni dafay bokk ci woote gi ngir jiite réew mi ci la planta ab dëkk bu nekk ci 50 km ci biones,26.820,1.0489,cuda:Tesla T4
+fleurs_0215,16k,mms,kon keryoon bi xarit bu baax lawoon ngir nit yu bari bimu génne,10.380,0.3746,cuda:Tesla T4
+fleurs_0216,16k,mms,kon gir yoon bi xarit bu baa lawoon ngir nit yu bari bumu genne,9.600,0.3043,cuda:Tesla T4
+fleurs_0217,16k,mms,kon këri yoon bi xaaj bu baax lawoon ngir nit ñu bari bu mugen ni,9.360,0.2994,cuda:Tesla T4
+fleurs_0218,16k,mms,seddo tukki suuf ci net bi nekk na tamit anam gu rëy ngir xalaat nuñu leen di seddoo ak kalaas yi eleg,15.600,0.5861,cuda:Tesla T4
+fleurs_0219,16k,mms,boroom xam xam yi yaakaar nañu ne planet yi nekkee rawat na ñi suuf mel ginnaw bi komer yi bëkkante ak suuf lu yaggu lool,13.200,0.4876,cuda:Tesla T4
+fleurs_0220,16k,mms,boroom xam-xam yi yaakaar nañu xam ni planet yi nekke rawatina ni suuf mel ginaaw bi komet yi mbékkante ak suuf lu yagg loolu,15.120,0.5166,cuda:Tesla T4
+fleurs_0221,16k,mms,weer gi jup gi ci suufu poŋg bi fukki meetar ak juróom la tabax bi parena ci weeru ut 2011 kenn ubbilu kowoon woto yi ba mars 2017,20.460,0.6822,cuda:Tesla T4
+fleurs_0222,16k,mms,neenañu mën na ñu gis ndax nit dafay fenn suñu firiwee bu baax jefinam yu gëna ndàw,13.500,0.4904,cuda:Tesla T4
+fleurs_0223,16k,mms,neenañu mën nañu gis ndax nit dafay xen sunu firiwee bu baax jëfinam yu gëna ndaw,13.620,0.4934,cuda:Tesla T4
+fleurs_0224,16k,mms,neenañu mën nañu gis ndax nit dafay feeñ suñu firiwee bu baax jëfinam yu gëna ndàw,10.440,0.3897,cuda:Tesla T4
+fleurs_0225,16k,mms,cosaan ak xeet yu yagg yi door nanu di leen denk ngir jot ci lu yomb méew kawar yàpp ak der,13.140,0.4863,cuda:Tesla T4
+fleurs_0226,16k,mms,bimu nekkoon di liggéey ci lopital bi liggins tambalina gëstu liggéey bu teel bi ci jamono yumu dul def dara,15.360,0.5195,cuda:Tesla T4
+fleurs_0227,16k,mms,bimu nekkoon di liggéey ci lopitaal bi ligins tamba lina gëstu liggéey bu teel bi ci jamno yu muddul def dara,15.360,0.5186,cuda:Tesla T4
+fleurs_0228,16k,mms,soogu duggaat mooy gëna tella ñëw soogu cosaan tuuti lañ ci am ci luñ damieer bi mu yàggu lool te mën na gëna meti,14.400,0.5070,cuda:Tesla T4
+fleurs_0229,16k,mms,soogu duggaat mooy gëna tee lañëw soogu cosaan tuuti lañ ci am ci lun demiell bi mu yagg lool te mën na gëna métti,18.360,0.6485,cuda:Tesla T4
+fleurs_0230,16k,mms,soogu dugaat mooy gëna tella ñëw soogu cosaan tuuti lañ ci am ci lunda miell bi mu yagg lool te mën na gëna metti,21.420,0.8131,cuda:Tesla T4
+fleurs_0231,16k,mms,indi nañu saxar gi woto yi ak yeneen xeeti dem ak dikk yu bare,10.200,0.3143,cuda:Tesla T4
+fleurs_0232,16k,mms,indil nañu saxaar gi woto wi ak yeneen xeeti dem ak dikk yu bari,8.700,0.3002,cuda:Tesla T4
+fleurs_0233,16k,mms,lu ëpp ci saytu telescop yu bées yi ay mbir yu rëy te neexa toxal ci bereb lañu ak ay mbiru alam yu ci wéeru,17.220,0.6043,cuda:Tesla T4
+fleurs_0234,16k,mms,lu ëppee ci sytei telescop yu bées yi ay mbir yu rëy te neexa toxal ci bërëb lañy ak ay mbiru alam yu ci wéeru,12.480,0.4210,cuda:Tesla T4
+fleurs_0235,16k,mms,laaxa siñ la woon champman bogëtum waykat waaju kandelwal moo guñna wun,13.380,0.4886,cuda:Tesla T4
+fleurs_0236,16k,mms,mooy barab bi britaniq jàppee ni ñoo ko moomal seen bopp kon suddee danga wer tarixu jaar-jaaru kolonisasiyon bi fi nga wara tambale,16.920,0.5965,cuda:Tesla T4
+fleurs_0237,16k,mms,dem xamxamu grekk marax na sow gi mujeena dogoo ak cosaanu xertu ak xamxam yu jogee ci grekk,11.880,0.4089,cuda:Tesla T4
+fleurs_0238,16k,mms,dem xamxamu grek wo maras na sëwu gi mujjee na ndogo ak cosaanu xeltu ak xamxam yu joge greck,17.340,0.6122,cuda:Tesla T4
+fleurs_0239,16k,mms,gymnastik bu amerig ak usok ñoo bokk jubluwaay fexe ba gymnastik ak yeneen xeeti tàggat yaram wóor ngir jongantekat yi topp seeni mbebet ci nekkin bu baax te am doole,23.460,0.9151,cuda:Tesla T4
+fleurs_0240,16k,mms,ci bët gannaar diwaan bi dafa jokkoo ak saxel ak ci bët saalumu so ak sow jokkoo ak mbamulaanuk at las,19.980,0.6739,cuda:Tesla T4
+fleurs_0241,16k,mms,ci bët ganaaw diwaan bi defa jokko ak saxar ak ci bët saalom ak soowu jokko ak mbambu lanug atlas,14.760,0.5062,cuda:Tesla T4
+fleurs_0242,16k,mms,moom piy degaal ci ndorte lanu tambal lañu tambal i nax li ci jiitu moo yi mu doxale melni lépp lañu tekg ci lu yoon teral ñaareel ba melni ku ñuy deglu ba far araam,30.120,1.0799,cuda:Tesla T4
+fleurs_0243,16k,mms,ndam suñu waxe iya xel dem ci vsience fiction ya nekk na bax banxas bu am solo ci wallu ci informatiq ndax moy jangat bi masin biili xoolale nimuy xalaatee ak nimuy adapte ci mbir mu bees,28.080,1.0384,cuda:Tesla T4
+fleurs_0244,16k,mms,naam sunu waxee eley xel dem ci sienc ficsion eley nekk na banxaas bu am solo ci wàllu ci informatiqe ndax mooy jàngat ni mashin bi di doxalee nimuy xalaate ak nimuy adapte ci mbir mu bees,29.640,1.0834,cuda:Tesla T4
+fleurs_0245,16k,mms,ci bërëbu fajukaay bu james page ci great yamors lanako teye woon,10.500,0.3882,cuda:Tesla T4
+fleurs_0246,16k,mms,bunu jëfandiko ci anam yu baax jumtukaay yi jàppandi yépp jaare ko doxi ni bankaas bu benn mbootaay xamxamu defar ak xarañte mënna am,18.240,0.6605,cuda:Tesla T4
+fleurs_0247,16k,mms,bu ñu jëfandikoo ci anam yu baax jumtukaay yi jàppandi yépp jaaree ko doxini bankaas bu benn mbootaay xam-xam defar ak xarañte mën na am,21.180,0.8109,cuda:Tesla T4
+fleurs_0248,16k,mms,monte ndax yoonu jokko yu yéex yi doxalin yi ci soww mën na des ginaaw lu toll ci 25 ba 3at,16.680,0.5834,cuda:Tesla T4
+fleurs_0249,16k,mms,kapitaalu moldava mooy ci sino laq buñu koy gëna làxq mooy romin waye rust ñi gën di jëfandikoo,9.120,0.3000,cuda:Tesla T4
+fleurs_0250,16k,mms,kapitaalu moldova mooy shisinao làkk buñu fay làkk mooy romain waaye russ lañuy gëna jëfandikoo,15.840,0.5966,cuda:Tesla T4
+fleurs_0251,16k,mms,kapitaalu moldova mooy chi sinawu làkk buñu fay làkk mooy romain waaye rus lañuy gëna jëfandikoo,12.840,0.4743,cuda:Tesla T4
+fleurs_0252,16k,mms,lii du nekk ab tàggato li mooy benn sapiter ak ubbité bu bees,8.880,0.3084,cuda:Tesla T4
+fleurs_0253,16k,mms,lii du nekk ab taggato li mooy benn sapitar ak ubbité bu bées,6.840,0.2609,cuda:Tesla T4
+fleurs_0254,16k,mms,bi xeex yi tambale angaltere sanni na ab bolokis naval bu almaañ,11.220,0.4038,cuda:Tesla T4
+fleurs_0255,16k,mms,bi xeex yi tambalee angalteer sanne na ab bolokis naval bu almaañ,9.600,0.3032,cuda:Tesla T4
+fleurs_0256,16k,mms,bi xeex yi tambale angalateer sanina ab boloxis naval bu alemaan,7.980,0.2909,cuda:Tesla T4
+fleurs_0257,16k,mms,lii yoon bu am solo la ngir raññele verb yi ak objet yi,9.600,0.3044,cuda:Tesla T4
+fleurs_0258,16k,mms,lion bu am solo la njir ràññele verb yi ak objett yi,7.020,0.2594,cuda:Tesla T4
+fleurs_0259,16k,mms,li yoon bu am solla ngir raññala verb yi ak object yi,6.420,0.2229,cuda:Tesla T4
+fleurs_0260,16k,mms,kurel yu nudul gis dañuy tolloo kurel yu degg yi waaye amna ay wuute yu ndàw,11.220,0.4084,cuda:Tesla T4
+fleurs_0261,16k,mms,kureel yu nudul gis dañuy tolloo kureel yu dëgg ci waaye am na ay wuute yu ndàw,10.560,0.3938,cuda:Tesla T4
+fleurs_0262,16k,mms,kurél yunuy dul gis dani tollo kurél yu dëgg yi waye amna ay wuute yu ndaw,8.280,0.3016,cuda:Tesla T4
+fleurs_0263,16k,mms,rax ci dolli soo amée visa schengen soxlaatul nga ñaan visa ngir dem ci meneen réew mu bokk ci space schengen doto génné xalis ngir dem meneen réew kenn dula sonalati ci joxe ay kayte yu dul jeex,22.200,0.8009,cuda:Tesla T4
+fleurs_0264,16k,mms,rax ci dolly so amée visa schengen soxlaatul ngay ñaan visa ngir dem ci menen réew mu bokk ci espart schengen doto génn xaalis ngir dem menen réew kenn dula sonalati ci joxe ay keyit yu dul jeex,19.500,0.6667,cuda:Tesla T4
+fleurs_0265,16k,mms,rax ci dolli soo amée visa schengen soxlawut nga ñaan visa ngir dem ci meneen réew mu bokk ci space schengen dootoo jénne xaalis ngir dem meneen réew kenn dula sonalati ci joxe ay géyïte yudul jeex,23.880,0.9297,cuda:Tesla T4
+fleurs_0266,16k,mms,dun yu ndaw yu bare ay dëkk yu moom seen bopp lañu wala ñu boole leen ak france te ñu gen leen xam ci tefes yu bàkkane,19.560,0.6624,cuda:Tesla T4
+fleurs_0267,16k,mms,yuuxuuk ségg bokkulak yuuxu gayndé waaye mél ni baatu yuuxu ay baat yuñu yuuxu,8.940,0.3043,cuda:Tesla T4
+fleurs_0268,16k,mms,yuukuk segg bokklak yuukuk gaybe wayé nañni baatu yuuxu ay baat yunun yuuxu,10.140,0.3180,cuda:Tesla T4
+fleurs_0269,16k,mms,yuuku ségg bokkul yuuxu gaynde waye menni baatu yuxu ay baat yunu yuuxu,15.120,0.5178,cuda:Tesla T4
+fleurs_0270,16k,mms,gëstu yiñ amal ci ñaar fukkelu xarnu bi wanna ni am na ñaari xeeti genetik yu wuute bu na bu ak bu feeñ,17.040,0.6041,cuda:Tesla T4
+fleurs_0271,16k,mms,gëstu yiñ amal ci ñaar fukkee lu xarno bi wanna ni am na ñaari xeeti genetik yu wuute bu nëbb ak bu feeñ,12.840,0.4724,cuda:Tesla T4
+fleurs_0272,16k,mms,almaa yu bari defar nañu yu bari ak ay nam yu wuute ak yeneeni garabu gerte ngato yi day ànd ak yeen saay ak kopp kafe,20.040,0.6731,cuda:Tesla T4
+fleurs_0273,16k,mms,ay écran telewisiyon yu mat yu bari lañu teg ci bereb yu wuute ci rom ngir bàyyi nit ñi ñu xool xew-xew bi,12.900,0.4760,cuda:Tesla T4
+fleurs_0274,16k,mms,sundarbans bokkna ci barab yi unesco di woowe barab yu àdduna bi yept bokk wàllu àll bi bokk ci réewum inde lañuy woowe park national bu sundarbanc,23.460,0.9195,cuda:Tesla T4
+fleurs_0275,16k,mms,sudar bans bokx na ci bereb bi unesco di woy berëb yu add na bi yépp bokk wàllu àll bi bokk ci réew inde lañuy wooy park national bu sudar ban yi,15.780,0.5934,cuda:Tesla T4
+fleurs_0276,16k,mms,gox bi moo nekkoon itam fu ñu daan sukkandikoo ngir jekk ci volcaanu nirayongo ak yenn ci montañu gorea yu gëna yombo yuñu topp afrik,14.460,0.5078,cuda:Tesla T4
+fleurs_0277,16k,mms,ci benen wala climat bu sede bi agnes be lu jadula ci yenen deg yu bari te lolu du tere autoyi mëna daw at yebte duñu am jafe jafe yon,20.160,0.6841,cuda:Tesla T4
+fleurs_0278,16k,mms,amna ci lu leer jàngat bu tegu ci wàllu gëstu katolik yi ngir indi ay leeral ci aada jile wante mën na nekk lu jiitu juddu katolik ak aada njoreef,23.220,0.9211,cuda:Tesla T4
+fleurs_0279,16k,mms,pexe mi ñu jëloon may nañu liñu doon wood dagg lepp lu soldaar ak nit ñi di sokla dagg googu dafay jalgati sarte yi sàmu yalleefu doomi adama yi nga xam ni réew yu bari xaati nañu ñaari 100i ak ci ginaaw,40.320,1.5716,cuda:Tesla T4
+fleurs_0280,16k,mms,pexe miñu jëloon may nañu li ñu doon wuut dagg lépp lu soldaar ak nit ñi di soxla dagg googu dafay jalgati sart yi sam yelleefu doomi aadama yi nga xamni réew yu bari xaatim nañu ñari témr at ci ginaaw,26.640,1.0400,cuda:Tesla T4
+fleurs_0281,16k,mms,liggéey bi ñu amal li ci ëpp ci kàddu la lalu waaye li waral ñu bind porogarame bi mooy jëm ak saytu yi ñu amal ci galaxi sagiteer,19.800,0.6746,cuda:Tesla T4
+fleurs_0282,16k,mms,lëp lu aaju ci wàllu xelto te aristor xexlaataoxe xalaatam nangu nañ ko ndax ci dolli lu jëm ci wàllu xel ak doxinam,13.380,0.4933,cuda:Tesla T4
+fleurs_0283,16k,mms,lépp lu aju ci wàllu xeltu te aristot joxe ci xalaatam nangu nañu ko rax ci dolli lu jem ci wàllu xel ak doxinam,20.160,0.6822,cuda:Tesla T4
+fleurs_0284,16k,mms,angel 2016 mooy xamle li di anamu kontinëm bi di pexe muy jàppale mbootaay ñu mëna am yokkute gu am solo ci seen liggéey,15.960,0.5957,cuda:Tesla T4
+fleurs_0285,16k,mms,angel 276 mooy xamle iidi anamu kontinam bdi di pexe muy jàppale mbootaay ñu mëna am yokkute gu am solo ci seen liggéey,26.280,1.0447,cuda:Tesla T4
+fleurs_0286,16k,mms,del poto moo jutuwoon ci ñaaralu set bi waaye loolu dafa laajoon itam tuuti tolloole bumu aggee ci juróom benn ak juróom benn,13.800,0.4992,cuda:Tesla T4
+fleurs_0287,16k,mms,del poto moo jutu woon ci ñaar luset bi waye loolu dafa laajoon itam tuuti tollo le bumu aggee ci 66,15.180,0.5173,cuda:Tesla T4
+fleurs_0288,16k,mms,juróom benn ci ñuy jàppoon am ay xale ak ay mag tey lañu leen bayyi ci suba teel ñoom ak fotogaraf yu waa filipin,14.760,0.5105,cuda:Tesla T4
+fleurs_0289,16k,mms,juróom benn ci ñuy jàppoon amna ay xale ak ay mag tey lañu leen bàyy ci suba teel ñoom ak fotograf yuwaa filipin,12.600,0.4228,cuda:Tesla T4
+fleurs_0290,16k,mms,juróom benn ci ñuy jàppoon amu ay xale ak ay mag te lañu leen bayyi ci subateer ñoom ak fotogaraf yu waa filipin,18.600,0.6621,cuda:Tesla T4
+fleurs_0291,16k,mms,cer bi dañu koy jëfandikoo lu bari bokk na ci gën ngir dam sa banneex ak tukki yu am joxe yu sori ak soxlay baat,15.600,0.5969,cuda:Tesla T4
+fleurs_0292,16k,mms,juróomi simili ci wone bi ab ngelaw di tambale ngelaw lu jege benn simili ci kanam ngelaw limu ngi agg 600 km/h ba noppi taw bi ñëw waaye degeer loolu te yaatu loolu bamuy door sa yaram menni ab pusu te wàcc ci asamaan si nit yi di jaaxle di yuuxu di dawantu fu nekk,37.680,1.4727,cuda:Tesla T4
+fleurs_0293,16k,mms,ci mujjënt talga amoon na ay muus yu bari bokk na ci muus yu pataa yuy lekk rëbb yu bari yu melni soccant yi xeeti kaña yi sinnax yi ak piccii,22.260,0.8137,cuda:Tesla T4
+fleurs_0294,16k,mms,ci mujan telga amoon na ay mus yu bari bokk naar ci mus yu pata yuy lekk rab yu bari yu menni sokan yi xeet yi kañax yi ci ndax yi ak picc yi,17.700,0.6192,cuda:Tesla T4
+fleurs_0295,16k,mms,dañu fiy faral di dégg coowi turist yi ak jaaykat yi mën nañu bind lu tollu ni teere ci lépp ci son ak limier kese,14.760,0.5104,cuda:Tesla T4
+fleurs_0296,16k,mms,dañu fiy faral di degg coowi turist yi ak jaaykat yi mën nañu bind lu toll ni teere ci lepp ci son ak limieer kese,22.080,0.8048,cuda:Tesla T4
+fleurs_0297,16k,mms,waaye loolu lu dëgg donte am na luñu bind ginnaaw waayen dare bi wyendre bi nekkul kàrtu teresoor bi,19.320,0.6513,cuda:Tesla T4
+fleurs_0298,16k,mms,waaye lool du dëgg donte am na luñu bind ginaaw waayndaare bi nekkul kàrtu teresoor bi,13.260,0.4903,cuda:Tesla T4
+fleurs_0299,16k,mms,kon ndebet yi xewwi nañu ci gudd bi bi lu tolloob 81 soldaaru sovietiq iño ret ami dugguse te amal kureelu belarusian ak ukranian ginaaw biñu nangoo dëkki ñu ci pinku poland ci ñakka wag riga peaskety soviet polish non agression pact ak yeneeni amb ci réew yi yépp ñaari boor ak boo yu bari,60.240,2.7110,cuda:Tesla T4
+fleurs_0300,16k,mms,kon bebet yi xewwi nañu ci guddige bilu tollook 98000 soldaaru soviet union red armi dugg se te amal kureelu belarusian ak ukrainian ginaaw biñu nangoo dëkk yi ci penku poland ci ñakka wag riga bis trety soviet polish non agresion pact ak yeneen yi ànd ci réew yi yépp nañ boor ak boor yu bari,47.100,2.0665,cuda:Tesla T4
+fleurs_0301,16k,mms,ginaaw tamit bi ñu ubbe yeng-yëng yi ngir góor yi don laaj ñu nangul leen ñi gëna sañ ak am ndam ñu am ndam,15.420,0.5812,cuda:Tesla T4
+fleurs_0302,16k,mms,ginaaw tamit bi ñu ubbé yëng yi ngir góor yi doon laaj ñu nangulleen ñi gëna sañ ak am ndam ñu am ndam,13.920,0.5065,cuda:Tesla T4
+fleurs_0303,16k,mms,waaye deñante yi mën nañuo tànn niñuy jëlee seeni doom,11.160,0.4077,cuda:Tesla T4
+fleurs_0304,16k,mms,garab lañi yëfandikoo ngir defar dëkkuwaay garab lañu yëfandikoo ngir defar yeree li ëpp ci luñu lekk ci garab lay baawoo su garab amul bàyyima duñu dundu,15.960,0.5997,cuda:Tesla T4
+fleurs_0305,16k,mms,garab lañi defandikoo ngir defar dëkku waay garab lañu jëfandikoo ngir defar yiire li ëpp ci luñuy lekk ci garab lay bawwoo su garab amul bàyyi ma duñu dundu,13.440,0.5013,cuda:Tesla T4
+fleurs_0306,16k,mms,garab lañu jëfandikoo ngir defar dëkkuwaayi garab lañu jëfandikoo ngir defar yire li ëpp ci luñu lekg ci garab lay baawu su garab amul bàyyi ma luñu dund,15.660,0.5974,cuda:Tesla T4
+fleurs_0307,16k,mms,lu sa xol di gëna woyof lépp ci gëna woyof si sa adduna nit ku bek warnga mena fexe noy dunde ci jamm ak salaam,13.920,0.5087,cuda:Tesla T4
+fleurs_0308,16k,mms,lu sa xool di oyof lëpp sa gëna oyof ci sa àdduna njir ku bekk warnga mëna fexe nooy dundee ci jamm ak salam,13.080,0.4905,cuda:Tesla T4
+fleurs_0309,16k,mms,lii yenn saay ay tefes yu bari nit la ak ay xeeti butik yu bare rangaloo ci booru géggi feyfi wóor na,20.160,0.6886,cuda:Tesla T4
+fleurs_0310,16k,mms,lii yenn saay ay tefes yu bari nit la ak ay xeeti butik yu bare rangaloo ci booru gé ji feey fi wóor na,15.600,0.6013,cuda:Tesla T4
+fleurs_0311,16k,mms,casablanca mooy barab bi gëna ñaq am solo ngir lëp ci morok,7.500,0.2737,cuda:Tesla T4
+fleurs_0312,16k,mms,politiku fom bi dafay wuutee waaye bi weeru mars di waajajeex politiku fomb ndax coronal virusuwa sul suwee 200 ak 720 buñu jàppee beneen ndat ngir olympik yi,20.400,0.6921,cuda:Tesla T4
+fleurs_0313,16k,mms,polotiku fomb bi dafay wuute waaye bi weeru màrs di waaja jeex polotiku fomb ndax koronalvirus weesuwul sowe 202 biñu jàppee beneen dat ngir olympik yi,26.880,1.0696,cuda:Tesla T4
+fleurs_0314,16k,mms,li jiitu ñëwuk soldaar yi xayti amul woon ay jafe-jafe ci feebar bi dalee ko ci ati 1800 yi,12.900,0.4774,cuda:Tesla T4
+fleurs_0315,16k,mms,trikingdoms yi moo nekkoon jamono gi gëna tar ci jaar-jaaru sin gu yàgg ay 100000 nit ñi dee ci xeex ngir jël nguur gi ci berëb bu rey ci xiyang,21.360,0.8300,cuda:Tesla T4
+fleurs_0316,16k,mms,trikingdams yi moo nekkoon jamono gi gëna tar ci jaar-jaaru sin gu yàgg ay junni junni nit ni dee ci xeex ngir jël nguur gi ci bereb bu rey ci xiyan,21.840,0.7878,cuda:Tesla T4
+fleurs_0317,16k,mms,trikingdomci mooy moo nekkoon cawono gi gëna pax ci jaar-jaaru siim bu yàgg ay 100 0 mit ni dee ci xeex ngir jël nguur gi ci bërëb yu rey ci zian,23.400,0.9203,cuda:Tesla T4
+fleurs_0318,16k,mms,baatu bëg niy yëngu ci wàllu gunoor yi ñoo kay woowe ci xeetu gunóor yi,10.740,0.3995,cuda:Tesla T4
+fleurs_0319,16k,mms,baatu bëg yi yëngu ci wàll gu noor yi ñoo koy woowe ci xeetu gu noor yi,7.440,0.2743,cuda:Tesla T4
+fleurs_0320,16k,mms,ci buj-gannaar ga ak dem bu jaxewul fala dëkk buy biggal xol bi te neex ci gis di sintra nekk temu siiw ci ganni ginaaw nekxali bu mëcc ayub bu neexaayam te lord byron,33.180,1.2750,cuda:Tesla T4
+fleurs_0321,16k,mms,képp ku nara dawal ci bërëb yu abe yu ci melni ci kaw montaañ warna sooraale daje ak neeg glas wala ay temparatur yu sedd guy,12.960,0.4942,cuda:Tesla T4
+fleurs_0322,16k,mms,képp kuy nara dawal ci bërëb yu kaw yu ci melni ci kaw montañ warna sóoraale daje ak neige glas wara ay temparatu yu seddu guy,12.360,0.4278,cuda:Tesla T4
+fleurs_0323,16k,mms,ginaaw gi doxal nañu ko ca barab fajukaay bu anden brook ci cambridge,10.200,0.3187,cuda:Tesla T4
+fleurs_0324,16k,mms,ginaaw gi toxal ndajuko ca barab bu pajukaay bu adinburg ci cambridge,10.380,0.3868,cuda:Tesla T4
+fleurs_0325,16k,mms,kaarange bu àndak yaar xarañ ci baal ak mboolo bu mën liggéey tax na ñu genn ak te leerna moo donoon mboolo buñu wara daan,19.320,0.6563,cuda:Tesla T4
+fleurs_0326,16k,mms,kaarange bu àndak yax xarañ ci bal ak mboolo bu mëna liggéey tax na ñu gëna ñu genn ak te leerna mo doon mboolo buñu wara daam,21.240,0.8213,cuda:Tesla T4
+fleurs_0327,16k,mms,kaarange bu àndak yar xarañ ci baal ak o bu mën liggéeyi tax na n ñu gënn ak te leerna moo moo donoon mboolo buñu wara daan,35.520,1.4267,cuda:Tesla T4
+fleurs_0328,16k,mms,ms ab feebarla buy lor systemu neer yi ci digg bi nga xam ni moo boole xel bi buumu spinal bi ak neer optic bi,17.460,0.6207,cuda:Tesla T4
+fleurs_0329,16k,mms,msab feebal la buy lor systemu neer yi ci digg bi nga xamni moom mboole xel wi bumu swinal bi ak neer optic,14.100,0.4983,cuda:Tesla T4
+fleurs_0330,16k,mms,jafandikoo ay gaal ngir yobbu ay marshandeese mooy anam bi gëna baax ngir jàllale nit ñu bari ak marshandees yu bari ci géej yi,13.620,0.5048,cuda:Tesla T4
+fleurs_0331,16k,mms,jëfandiko ay gaal ngir yóbb ay marshandes mooy anam bi gëna baax ngir jàllale nit ñu bari ak marshandes yu bari ci géej yi,13.320,0.4981,cuda:Tesla T4
+fleurs_0332,16k,mms,dëkk bi wuutena lool ak yeneen dëkk yiy ci réew ndax dëkk arab la gëna nduru dëkk afrik,8.040,0.3029,cuda:Tesla T4
+fleurs_0333,16k,mms,balee gi jëlal digal njiit yi yin nangul bépp gindikaay ak bàyyil xel ci yëgle yu am kaara ngir,15.780,0.6014,cuda:Tesla T4
+fleurs_0334,16k,mms,benn ci anam bu ëpp jëfandikoo ngir wane soloy mboolo mooy defar ay bërëb xale yu nekk ci ñaq toppotoo mettit wala saaga amul jokko ci mokalaaf yi sax dañuy magg,16.860,0.6074,cuda:Tesla T4
+fleurs_0335,16k,mms,di wan niveau ps mooy tolluwaa yi yoon hydrogen yi as bi ci bir ps bi ci prodi chimiq buñu saytor,13.980,0.5100,cuda:Tesla T4
+fleurs_0336,16k,mms,paasé ayeere mën na lenna jàppale ñu woow otel yu bari am nañu feer ak bant bu ñuy tekk ngir paase-jand abale donte amul bu nekk ci nekk bi,28.200,1.0866,cuda:Tesla T4
+fleurs_0337,16k,mms,komision bi mu ngi woon ñu woon ca trontuk màrteli ngir wasaare ñaxtu yu àndul ak nguur gi yu tambali woon ci oktobar,18.780,0.6679,cuda:Tesla T4
+fleurs_0338,16k,mms,laitono laajoon ne soppi porosés de luwa bi aju ci wà diiwaanu dëkkuwaayu conserwatëur yi bi ñuy amal waxtaan ak njiitu jawuriñ bi muy laaj ab bindaat bu mat sëkk bu porosés de luwa bi ci wàllu diiwaanu parti conserwatëur yi,32.700,1.2679,cuda:Tesla T4
+fleurs_0339,16k,mms,yenn tukkikaay yi jël géej gi nataalu berlin alëmaañ lañuy feesal ci xob yi ni nga ko mënee gis ci nataal bi kaw berlin amul dara ci wetu géej gi te tukki ci biir dëkk bi bokkul ci géej gi,22.800,0.8297,cuda:Tesla T4
+fleurs_0340,16k,mms,amu ñu si lu leer waaye xey nañu juum ci lekkam yi dafa bokk ay mboonaat ay jen yu mag yeneen monjitur sax te mën na nekk sax alekatu nit,30.900,1.2874,cuda:Tesla T4
+fleurs_0341,16k,mms,nit ñu bari yaakaaru ñu ne dinosoor lañu ndax te dañoo am ay laaf te mn nañu naaw,10.860,0.4030,cuda:Tesla T4
+fleurs_0342,16k,mms,ci kanam benn suuf bi góor yi dañoo war di solu pantalon bu mur om yi,10.860,0.4063,cuda:Tesla T4
+fleurs_0343,16k,mms,dëkk vatikan amna lu toll ci juróom ñetti fokku témér ci ay nit mooy dëkk bi gëna tuuti bi moom boppam ak nit ñu tuuti ci àdduna,17.760,0.6264,cuda:Tesla T4
+fleurs_0344,16k,mms,dëkk vatican amna lu toll ci juróow ne 1 ak d0 ci ay nit mooy dëkk bi gëna tuuti bi moom boppam ak nit ñu tuuti ci àdduna bi,22.380,0.8142,cuda:Tesla T4
+fleurs_0345,16k,mms,bateeru ordr mooy yi sashin tendu kaar ak rahul david liggéey nañu bu baax te amal nañu ab lëkkalo ci 1000 poñ,14.220,0.4972,cuda:Tesla T4
+fleurs_0346,16k,mms,jomm ngi bayéeku ci benn ci ñétti góor ak ci fanwéer jigée nax xalé,11.880,0.4179,cuda:Tesla T4
+fleurs_0347,16k,mms,jom moo ngi bayyéko ci bénn ci ngéti ngor ak si fan wéri jigénak xalé,8.160,0.3016,cuda:Tesla T4
+fleurs_0348,16k,mms,sudee danga dem ci suufu dekk jëfandikoo gena gaal gi do soxla ab visa boppam ne ci atum 2019,14.880,0.5219,cuda:Tesla T4
+fleurs_0349,16k,mms,jigéen yi dille nañu bépp jigéen buy tukki wax ner fa am jëkkër mu am ko wala mu ñax ko am yépp,9.720,0.3154,cuda:Tesla T4
+fleurs_0350,16k,mms,baatu civilizasion mu ngi bawo ci làkku latiin civilist muy tekki siwil mengo ciis ci latin di tekki situwaayin ak civitas di tekki gox wala payib réew te loolu mooy firi tolluwaay société bi,30.420,1.1090,cuda:Tesla T4
+fleurs_0351,16k,mms,jéeye yi amna ci fub beri ay jàng te gëm nañu ni mo ngi bayyeko ci ak safara,14.160,0.5001,cuda:Tesla T4
+fleurs_0352,16k,mms,ci diiru ate 5 ak jrom 4t t0 ak ñaar fukk yi jëfin yu gënoo na fee ci niti dëkk yu bari moo doon jàmm ak beru,13.560,0.5025,cuda:Tesla T4
+fleurs_0353,16k,mms,ci diiru atu 1920 yi jëfin bu gënoona feer ci niti dëkk yu bari moo doon jamm ak beru,12.600,0.4290,cuda:Tesla T4
+fleurs_0354,16k,mms,blog yi mën nañu jàppale ndongo yi ñuy bind ndongo yi yenn saay dañuy door ak garameer ak mbendin bu jaxaso tewaayu nit ñi dafay soppi loolu ci lu bari,28.440,1.0893,cuda:Tesla T4
+fleurs_0355,16k,mms,ci jamona jooju istuwiru ëurope jàngu katolik di nekkoon lu bari alal te am doole dañ ko bayyuwoon mu liggéey,12.840,0.4802,cuda:Tesla T4
+fleurs_0356,16k,mms,baatuk safari ci niko ñepp xame mooy tukki ci suuf sea ngir xool dunduk mala yi cbci afrik bi namu rafete rawatina ci àll bi,19.140,0.6778,cuda:Tesla T4
+fleurs_0357,16k,mms,fokeelu taw ngelaan bu atlantik bu am at bu nekk ñu tuddee ko ci tropic som jeri junna ci géeju atlantik bi tey,10.380,0.3880,cuda:Tesla T4
+fleurs_0358,16k,mms,jarul wax soo mënee ab làkk bu waa rom dina dëna yomb ci yaw ngir dang làkk portugees yi,13.800,0.5045,cuda:Tesla T4
+fleurs_0359,16k,mms,doomu óustralie bi di mitchel gurleyl moo jël 11eeme palaas ci super-g bu góor ñi natangom bi di oldrych gili nek moo jël 1séieme ci super-g bu gór ñi tokk,20.640,0.8188,cuda:Tesla T4
+fleurs_0360,16k,mms,dañoo am tank yu am aywaasintoor ak ay way dañuy nen dañuy dox ci seen ñaari tank ginaaw niki ab prex,11.160,0.4093,cuda:Tesla T4
+fleurs_0361,16k,mms,ci atum 1846 fuk bezenski liggéel na john federal kennedy ni ki konseem at administrasiyon bu lindon bey johnson,18.840,0.6676,cuda:Tesla T4
+fleurs_0362,16k,mms,su ngeni romb becc ganaaru baltiqe ci jamonoy sedd xool leen bu baax fu kabine bir nekk ndax dox siglas dafa bari coow rawatna ci ñumu gëna lor,12.780,0.4321,cuda:Tesla T4
+fleurs_0363,16k,mms,su ge niromb becc gëna ru baltiki jamonoy sedd xooleel bu baax fu cabine bi nekk ndax dox ci glaas dafa bari cow rawat na ci ñumu gëna lor,14.400,0.5132,cuda:Tesla T4
+fleurs_0364,16k,mms,soo bëggee gis taaru hong kong da ngafay jóge nga dem ci kowloon nekk ci géej gi mu jaakaar loog di nga gis taar bi,21.960,0.8063,cuda:Tesla T4
+fleurs_0365,16k,mms,ci mennu weer bennen falfanaw gén na yoonam ca makshat te mëkk na benn mir rey fukki nit ak juróom ñaar,12.000,0.4231,cuda:Tesla T4
+fleurs_0366,16k,mms,wante amna lu bari lu aaju ci picc yuy niroog dinosar ba leegi,10.920,0.4080,cuda:Tesla T4
+fleurs_0367,16k,mms,kooru ingenër bu ameri xay mëna ne juróom bn puus ci taw mëy mëna jal gali luñu ci yaxoon,11.160,0.4091,cuda:Tesla T4
+fleurs_0368,16k,mms,yeneen tomb yu nekk ci porogarame bi ci bali bokk na ci aar àll yi des ci àddina bi deseddal xarala yi ngir réew yu neex ci yoonu yokxute mag ci anam bu barb,20.400,0.6987,cuda:Tesla T4
+fleurs_0369,16k,mms,yeneen tomb yu nekk ci porogaram bi ci bali bokkn ci ar al yi des ci addina bite sedal xarala yi ngir réew yu nekk ci yoonu yokkute mag ci anam bu barumu,23.940,0.9499,cuda:Tesla T4
+fleurs_0370,16k,mms,mbir mi gëna am solo mi nit ñi mëna am ci gancax gi mooy porotéin yi nekk ci xobu yenn légum yi waaye yombul ci nit mu reesal porotéin yooyu filek toggu ñu leen,21.240,0.8285,cuda:Tesla T4
+fleurs_0371,16k,mms,mbir mi gëna am solo mi nit yi mëna amée ci gancax bi mooy protéine yi nekk ci xobu yenn léggumi waaye yombul ci nit mu résel protéine yooyu fi lek toggu ñu leen,18.600,0.6606,cuda:Tesla T4
