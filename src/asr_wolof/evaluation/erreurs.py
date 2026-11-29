@@ -50,3 +50,28 @@ def repartition(total: int, n_modeles: int) -> list[int]:
     """Quotas par modèle : 50 pour 3 donne [17, 17, 16]."""
     base, reste = divmod(total, n_modeles)
     return [base + (i < reste) for i in range(n_modeles)]
+
+
+def echantillonner_erreurs(predictions, total: int = 50, seed: int = 42, modeles=None) -> list[dict]:
+    """Tire les erreurs à annoter, équilibrées entre modèles.
+
+    `predictions` : dicts avec id, model, reference, hypothesis (une seule condition).
+    Seules les phrases fausses après normalisation sont candidates ; pour chacune, un segment
+    d'erreur est tiré au hasard. Le résultat est reproductible pour une même graine.
+    """
+    predictions = list(predictions)
+    modeles = list(modeles or sorted({p["model"] for p in predictions}))
+    rng = random.Random(seed)
+    erreurs = []
+    for modele, quota in zip(modeles, repartition(total, len(modeles))):
+        candidates = sorted((p for p in predictions if p["model"] == modele
+                             and normaliser(p["reference"]) != normaliser(p["hypothesis"])),
+                            key=lambda p: p["id"])
+        if len(candidates) < quota:
+            raise ValueError(f"{modele} : {len(candidates)} phrase(s) fausse(s) pour {quota} demandée(s)")
+        for p in sorted(rng.sample(candidates, quota), key=lambda p: p["id"]):
+            _, seg_ref, seg_hyp = rng.choice(segments_erreur(normaliser(p["reference"]), normaliser(p["hypothesis"])))
+            erreurs.append({"id": p["id"], "model": modele, "reference": p["reference"],
+                            "hypothesis": p["hypothesis"], "segment_ref": seg_ref, "segment_hyp": seg_hyp,
+                            "categorie": "", "annotateur": "", "commentaire": ""})
+    return erreurs
