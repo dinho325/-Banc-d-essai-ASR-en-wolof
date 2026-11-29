@@ -132,3 +132,28 @@ def ecrire_csv(chemin: Path, lignes, colonnes) -> None:
         w = csv.DictWriter(f, fieldnames=colonnes, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         w.writerows({k: _formater(v) for k, v in l.items()} for l in lignes)
+
+
+NOMS = {"whisper": "Whisper large-v3", "mms": "MMS `wol`", "kiriku": "Kiriku"}
+NOMS_SOURCES = {"fleurs": "FLEURS", "groupe": "Groupe"}
+
+
+def _pc(x) -> str:
+    return f"{100 * x:.1f} %".replace(".", ",")
+
+
+def tableau_markdown(metriques, condition: str = "16k") -> str:
+    """Tableau du README : WER brut, WER et CER normalisés (avec intervalle), RTF, pour une condition."""
+    index = {(m["model"], m["source"], m["normalisation"]): m for m in metriques
+             if m["condition"] == condition and m["categorie"] == TOUT}
+    lignes = ["| Modèle | Jeu | WER brut | WER normalisé (IC 95 %) | CER normalisé | WER souple | RTF |",
+              "|---|---|---|---|---|---|---|"]
+    for modele in sorted({k[0] for k in index}, key=_ordre):
+        for source in sorted({k[1] for k in index if k[0] == modele}):
+            b, n, s = (index.get((modele, source, v)) for v in ("brute", "normalisee", "souple"))
+            if not n:
+                continue
+            lignes.append(f"| {NOMS.get(modele, modele)} | {NOMS_SOURCES.get(source, source)} "
+                          f"| {_pc(b['wer']) if b else '–'} | {_pc(n['wer'])} ({_pc(n['wer_bas'])} – {_pc(n['wer_haut'])}) "
+                          f"| {_pc(n['cer'])} | {_pc(s['wer']) if s else '–'} | {n['rtf']:.3f} |".replace("0.", "0,"))
+    return "\n".join(lignes)
