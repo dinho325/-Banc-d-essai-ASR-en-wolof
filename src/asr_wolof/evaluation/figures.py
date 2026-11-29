@@ -11,6 +11,7 @@ from pathlib import Path
 from .resultats import NOMS, NOMS_SOURCES, TOUT, _ordre
 
 ENCRE, ENCRE_2, GRILLE, AXE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+CONDITIONS = {"16k": ("16 kHz", "#257de0"), "8k": ("8 kHz (téléphone)", "#f47230")}
 
 
 def _pyplot():
@@ -57,3 +58,38 @@ def _pc(x: float) -> str:
 
 def _selection(metriques, normalisation="normalisee"):
     return [m for m in metriques if m["categorie"] == TOUT and m["normalisation"] == normalisation]
+
+
+def figure_barres(metriques, mesure: str, chemin: Path, titre: str) -> Path:
+    """WER ou CER normalisé : un panneau par jeu, une barre par condition pour chaque modèle."""
+    plt = _pyplot()
+    lignes = _selection(metriques)
+    sources = sorted({m["source"] for m in lignes})
+    modeles = sorted({m["model"] for m in lignes}, key=_ordre)
+    conditions = [c for c in CONDITIONS if any(m["condition"] == c for m in lignes)]
+    fig, axes = plt.subplots(1, len(sources), figsize=(4.6 * len(sources), 3.6), squeeze=False, sharey=True)
+    largeur = 0.8 / len(conditions)
+    haut = max(m["wer_haut"] if mesure == "wer" else m[mesure] for m in lignes)  # sommet des intervalles compris
+    for ax, source in zip(axes[0], sources):
+        for j, condition in enumerate(conditions):
+            nom, couleur = CONDITIONS[condition]
+            for i, modele in enumerate(modeles):
+                m = next((x for x in lignes if (x["model"], x["source"], x["condition"]) == (modele, source, condition)), None)
+                if not m:
+                    continue
+                x = i + (j - (len(conditions) - 1) / 2) * largeur
+                ax.bar(x, m[mesure], largeur * 0.92, color=couleur, label=nom if i == 0 else None)
+                if mesure == "wer":
+                    ax.errorbar(x, m["wer"], yerr=[[m["wer"] - m["wer_bas"]], [m["wer_haut"] - m["wer"]]],
+                                color=ENCRE_2, linewidth=1, capsize=2)
+                ax.text(x, (m["wer_haut"] if mesure == "wer" else m[mesure]) + haut * 0.02, _pc(m[mesure]),
+                        ha="center", va="bottom", fontsize=8, color=ENCRE)
+        ax.set_xticks(range(len(modeles)), [NOMS.get(m, m).replace("`", "") for m in modeles])
+        n = max(m["phrases"] for m in lignes if m["source"] == source)
+        ax.set_xlabel(f"{NOMS_SOURCES.get(source, source)} · {n} phrases", fontsize=9)
+        ax.set_ylim(0, haut * 1.12)
+        ax.yaxis.set_major_formatter(lambda v, _: f"{100 * v:.0f} %")
+    axes[0][0].set_ylabel(f"{mesure.upper()} normalisé (corpus)")
+    _legende(axes[0][0])
+    _titre(fig, titre)
+    return _enregistrer(fig, chemin)
