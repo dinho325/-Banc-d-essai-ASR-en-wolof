@@ -1,0 +1,16 @@
+fleurs:
+  repo: google/fleurs
+  config: wo_sn
+  split: test
+  # numérotation fleurs_0001… : tri par identifiant de phrase FLEURS, puis par nom de fichier
+audio:
+  frequence: 16000        # Hz, entrée attendue par les trois modèles
+  frequence_telephone: 8000
+fuite:
+  repo: galsenai/wolof-audio-data
+  splits: [train, test]
+  colonne_texte: sentence
+  # similarité minimale (rapidfuzz ratio / 100) entre textes normalisés pour signaler une phrase
+  seuil: 0.9
+  # seules les phrases trouvées dans ces splits sont retirées du jeu de test (données vues à l'entraînement)
+  splits_retires: [train]
