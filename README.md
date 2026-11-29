@@ -21,13 +21,13 @@ flowchart LR
 
 ## Modèles comparés
 
-| Clé | Modèle | Base | À savoir |
-|---|---|---|---|
-| `whisper` | [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) | Whisper | Le wolof (`wo`) **ne figure pas** dans la liste des langues de Whisper : le réglage de langue doit être documenté. |
-| `mms` | [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all) + adaptateur `wol` | wav2vec 2.0 (CTC) | Licence CC-BY-NC 4.0 (usage non commercial). |
-| `kiriku` | [AIHubSN/Kiriku-Wolof-ASR](https://huggingface.co/AIHubSN/Kiriku-Wolof-ASR) | whisper-large-v2 affiné | Accès sur demande (modèle *gated*). Sans jeton de langue forcé. |
+| Clé | Modèle | Base | Licence | À savoir |
+|---|---|---|---|---|
+| `whisper` | [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) | Whisper | Apache-2.0 | Le wolof (`wo`) **ne figure pas** dans la liste des langues de Whisper : le réglage de langue doit être documenté. |
+| `mms` | [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all) + adaptateur `wol` | wav2vec 2.0 (CTC) | CC-BY-NC 4.0 (usage non commercial) | L'adaptateur `adapter.wol.safetensors` est bien publié. |
+| `kiriku` | [AIHubSN/Kiriku-Wolof-ASR](https://huggingface.co/AIHubSN/Kiriku-Wolof-ASR) | whisper-large-v2 affiné | Apache-2.0 | Modèle *gated* : accès accordé automatiquement après acceptation des conditions sur sa page. Sans jeton de langue forcé. |
 
-L'exemple de code de la fiche Kiriku charge `AIHubSN/kiriku-ASR`, un identifiant différent du nom du dépôt : vérifier lequel se charge avant le premier test.
+L'exemple de code de la fiche Kiriku charge `AIHubSN/kiriku-ASR` : cet identifiant redirige vers `AIHubSN/Kiriku-Wolof-ASR` (vérifié via l'API Hugging Face), c'est donc le même modèle.
 
 ## Jeu de test
 
@@ -90,7 +90,7 @@ Règles du projet :
 │   ├── models/                  # un fichier par modèle
 │   └── evaluation/              # normalisation, métriques, erreurs
 ├── scripts/                 # points d'entrée du pipeline
-├── notebooks/               # exploration
+├── notebooks/               # colab.ipynb (exécution de référence), exploration
 ├── results/                 # prédictions, métriques, erreurs, figures
 ├── reports/                 # rapport final
 └── tests/
@@ -98,11 +98,25 @@ Règles du projet :
 
 ## Installation
 
-Prérequis : Python 3.11, Git, FFmpeg. Un GPU est fortement conseillé (Google Colab peut dépanner).
+### Accès Hugging Face (une fois par personne)
+
+1. Créer un compte sur [huggingface.co](https://huggingface.co), puis un jeton **Read** dans *Settings → Access Tokens*.
+2. Ouvrir la page de [Kiriku](https://huggingface.co/AIHubSN/Kiriku-Wolof-ASR) et accepter les conditions (accès immédiat).
+
+### Sur Google Colab (environnement de référence)
+
+1. Ouvrir [`notebooks/colab.ipynb`](notebooks/colab.ipynb) dans Colab ; *Exécution → Modifier le type d'exécution → GPU T4*.
+2. Dans l'onglet 🔑 *Secrets*, ajouter `HF_TOKEN` (votre jeton) et autoriser l'accès au notebook. Avec l'extension Colab de VS Code, les secrets ne sont pas accessibles : le notebook demande alors le jeton dans une invite masquée.
+3. Exécuter les cellules dans l'ordre : clonage, installation, connexion, vérification.
+
+### En local
+
+Prérequis : Python 3.10 à 3.13, Git, FFmpeg. Un GPU est fortement conseillé.
 
 ```bash
-git clone <URL_DU_DEPOT>
-cd <NOM_DU_DOSSIER>
+# le nom du dépôt commence par « - » : le cloner dans un dossier au nom simple
+git clone https://github.com/dinho325/-Banc-d-essai-ASR-en-wolof.git asr-wolof
+cd asr-wolof
 
 python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell : .venv\Scripts\Activate.ps1
@@ -110,8 +124,16 @@ source .venv/bin/activate        # Windows PowerShell : .venv\Scripts\Activate.p
 pip install -r requirements.txt
 pip install -e .
 
-hf auth login                    # nécessaire pour Kiriku (accepter d'abord les conditions sur sa page)
+cp .env.example .env             # puis y coller HF_TOKEN (ou : hf auth login)
 ```
+
+### Vérifier l'environnement
+
+```bash
+python scripts/00_verifier_env.py
+```
+
+Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'accès aux trois modèles. Tout doit être `OK` avant de lancer le pipeline.
 
 ## Utilisation
 
@@ -129,7 +151,7 @@ python scripts/03_evaluer.py
 
 | Membre | Nom | Branche | Responsabilité | Dossiers |
 |---|---|---|---|---|
-| 1 | _@dinho325_ | `	@dinho325/donnees` | Jeu de test, enregistrements, 8 kHz, fuite de données | `data/`, `src/asr_wolof/data/` |
+| 1 | _@dinho325_ | `@dinho325/donnees` | Jeu de test, enregistrements, 8 kHz, fuite de données | `data/`, `src/asr_wolof/data/` |
 | 2 | _@maigadems_ | `@maigadems/modeles` | Les trois modèles, temps de calcul | `configs/models.yaml`, `src/asr_wolof/models/` |
 | 3 | _@yohanfredyh_ | `@yohanfredyh/evaluation` | Normalisation, WER/CER, erreurs, figures | `configs/eval.yaml`, `src/asr_wolof/evaluation/`, `results/`, `tests/` |
 
