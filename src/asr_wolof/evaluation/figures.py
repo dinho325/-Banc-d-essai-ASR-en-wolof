@@ -12,6 +12,8 @@ from .resultats import NOMS, NOMS_SOURCES, TOUT, _ordre
 
 ENCRE, ENCRE_2, GRILLE, AXE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 CONDITIONS = {"16k": ("16 kHz", "#257de0"), "8k": ("8 kHz (téléphone)", "#f47230")}
+VARIANTES = {"brute": ("brute", "#84b9f3"), "normalisee": ("normalisée", "#257de0"),
+             "souple": ("souple", "#0f4a96")}  # rampe ordinale : du plus strict au plus tolérant
 
 
 def _pyplot():
@@ -123,4 +125,31 @@ def figure_rtf(metriques, chemin: Path) -> Path:
     ax.yaxis.set_major_formatter(lambda v, _: _virgule(v, 2))
     _legende(ax)
     _titre(fig, "Temps de calcul sur un GPU T4 (plus bas = plus rapide)")
+    return _enregistrer(fig, chemin)
+
+
+def figure_normalisation(metriques, chemin: Path, condition: str = "16k", source: str = "fleurs") -> Path:
+    """WER selon la normalisation : l'écart normalisée → souple est la part due à l'orthographe."""
+    plt = _pyplot()
+    lignes = [m for m in metriques if m["categorie"] == TOUT and m["condition"] == condition and m["source"] == source]
+    modeles = sorted({m["model"] for m in lignes}, key=_ordre)
+    variantes = [v for v in VARIANTES if any(m["normalisation"] == v for m in lignes)]
+    fig, ax = plt.subplots(figsize=(6.2, 3.4))
+    largeur = 0.8 / len(variantes)
+    haut = max(m["wer"] for m in lignes)
+    for j, variante in enumerate(variantes):
+        nom, couleur = VARIANTES[variante]
+        for i, modele in enumerate(modeles):
+            m = next((x for x in lignes if (x["model"], x["normalisation"]) == (modele, variante)), None)
+            if not m:
+                continue
+            x = i + (j - (len(variantes) - 1) / 2) * largeur
+            ax.bar(x, m["wer"], largeur * 0.92, color=couleur, label=nom if i == 0 else None)
+            ax.text(x, m["wer"] + haut * 0.02, _pc(m["wer"]), ha="center", va="bottom", fontsize=7.5)
+    ax.set_xticks(range(len(modeles)), [NOMS.get(m, m).replace("`", "") for m in modeles])
+    ax.set_ylabel("WER (corpus)")
+    ax.set_ylim(0, haut * 1.18)
+    ax.yaxis.set_major_formatter(lambda v, _: f"{100 * v:.0f} %")
+    _legende(ax, "normalisation")
+    _titre(fig, f"Effet de la normalisation ({NOMS_SOURCES.get(source, source)}, {CONDITIONS[condition][0]})")
     return _enregistrer(fig, chemin)
