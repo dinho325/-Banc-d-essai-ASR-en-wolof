@@ -120,3 +120,15 @@ def comparer_modeles(lignes, variante: str = "normalisee", tirages: int = 1000, 
             sorties.append({"condition": condition, "source": source, "model_a": a, "model_b": b, **r,
                             "phrases": len(ids)})
     return sorties
+
+
+def _formater(valeur):
+    return f"{valeur:.4f}" if isinstance(valeur, float) else valeur
+
+
+def ecrire_csv(chemin: Path, lignes, colonnes) -> None:
+    Path(chemin).parent.mkdir(parents=True, exist_ok=True)
+    with open(chemin, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=colonnes, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows({k: _formater(v) for k, v in l.items()} for l in lignes)
