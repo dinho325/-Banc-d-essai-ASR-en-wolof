@@ -26,3 +26,18 @@ def test_detail_des_erreurs():
 def test_cer_compte_les_caracteres():
     m = calculer_metriques(["dërëm"], ["derem"])
     assert m["cer"] == pytest.approx(2 / 5)
+
+
+def test_hypothese_vide_et_reference_vide():
+    m = calculer_metriques(["a b", "", "c"], ["", "bruit", "c"])
+    assert m["suppressions"] == 2 and m["phrases"] == 2 and m["phrases_ignorees"] == 1
+    with pytest.raises(ValueError):
+        calculer_metriques([""], ["a"])
+    with pytest.raises(ValueError):
+        calculer_metriques(["a"], ["a", "b"])
+
+
+def test_facteur_temps_reel():
+    assert facteur_temps_reel([1.0, 3.0], [10.0, 30.0]) == pytest.approx(0.1)
+    with pytest.raises(ValueError):
+        facteur_temps_reel([1.0], [0.0])
