@@ -27,3 +27,14 @@ def espaces(texte: str) -> str:
 def normaliser_brut(texte: str) -> str:
     """Forme Unicode NFC et espaces seulement : sert au WER « brut »."""
     return espaces(unicodedata.normalize("NFC", str(texte or "")))
+
+
+def _sans_ponctuation(texte: str) -> str:
+    """Ponctuation et symboles (catégories Unicode P* et S*) remplacés par un espace."""
+    return "".join(" " if unicodedata.category(c)[0] in "PS" else c for c in texte)
+
+
+def normaliser(texte: str) -> str:
+    """NFC, minuscules, ponctuation et espaces ; conserve les accents du wolof."""
+    t = unicodedata.normalize("NFC", str(texte or "")).lower()
+    return espaces(_sans_ponctuation(t))
