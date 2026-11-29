@@ -109,6 +109,10 @@ Règles du projet :
 2. Dans l'onglet 🔑 *Secrets*, ajouter `HF_TOKEN` (votre jeton) et autoriser l'accès au notebook. Avec l'extension Colab de VS Code, les secrets ne sont pas accessibles : le notebook demande alors le jeton dans une invite masquée.
 3. Exécuter les cellules dans l'ordre : clonage, installation, connexion, vérification.
 
+### Sur Kaggle (si le quota Colab est épuisé)
+
+[`notebooks/kaggle.ipynb`](notebooks/kaggle.ipynb) reprend le même pipeline sur un T4 Kaggle (30 h de GPU par semaine). Prérequis : numéro de téléphone vérifié, *Accelerator* `GPU T4 x2`, *Internet* `On`, *Persistence* `Files only`, secret `HF_TOKEN`, audio du groupe dans un Dataset Kaggle **privé**. Les trois modèles doivent tourner sur la même plateforme pour que les RTF soient comparables ; indiquer la plateforme dans le rapport.
+
 ### En local
 
 Prérequis : Python 3.10 à 3.13, Git, FFmpeg. Un GPU est fortement conseillé.
@@ -137,15 +141,29 @@ Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'ac
 
 ## Utilisation
 
-> État : `01_preparer_donnees.py` est opérationnel ; `02` et `03` sont encore des squelettes.
+> État : `01` et `02` sont opérationnels ; `03` est encore un squelette.
 
 ```bash
 python scripts/01_preparer_donnees.py            # FLEURS + fuite + groupe -> audio 16k/8k et data/manifests/ (détails : data/README.md)
-python scripts/02_transcrire.py --model whisper
-python scripts/02_transcrire.py --model mms
-python scripts/02_transcrire.py --model kiriku
+python scripts/02_transcrire.py --model whisper  # puis --model mms, --model kiriku ; ajouter --condition 8k
 python scripts/03_evaluer.py
 ```
+
+### Transcription (`02_transcrire.py`)
+
+- Un modèle par exécution ; sortie `results/predictions/<modele>_<condition>.csv`, écrite ligne par ligne. Relancer la même commande reprend après la dernière ligne (utile quand Colab coupe).
+- Temps mesuré : inférence seule, après un tour de chauffe, GPU synchronisé avant et après ; chargement du modèle et lecture du fichier exclus.
+- Réglages identiques pour Whisper et Kiriku : `task: transcribe`, pas de langue forcée (`language: null`, détection automatique), décodage glouton (`num_beams: 1`), float16 sur GPU. MMS : adaptateur `wol`, décodage CTC glouton, float32. Voir [`configs/models.yaml`](configs/models.yaml).
+- Essais : `--limite N` (5 fichiers par exemple) ; `--model-id openai/whisper-tiny --device cpu` pour tester la chaîne sans GPU. Les essais sont écrits dans `results/predictions/essai/`.
+
+### Démo (`demo_gradio.py`)
+
+```bash
+python scripts/demo_gradio.py --share            # lien public temporaire (Colab, Kaggle interactif)
+python scripts/demo_gradio.py --modeles mms kiriku
+```
+
+Un audio (micro ou fichier) est transcrit par chaque modèle coché, côte à côte : transcription, langue détectée par Whisper et Kiriku, temps d'inférence, RTF. Option « Simuler le téléphone (8 kHz) ». Avec le texte attendu, un WER et un CER **indicatifs** (normalisation simple) ; les scores officiels restent ceux de `03_evaluer.py`. Les trois modèles tiennent ensemble sur un T4 (~10 Go) ; ils sont chargés au premier passage et gardés en mémoire. Les exemples FLEURS apparaissent si `01_preparer_donnees.py` a été lancé.
 
 ## Équipe et branches
 

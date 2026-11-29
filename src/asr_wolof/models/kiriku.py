@@ -1,11 +1,13 @@
-"""Kiriku-Wolof-ASR (AI Hub Senegal)."""
+"""Kiriku-Wolof-ASR (AI Hub Senegal) : whisper-large-v2 affiné sur du wolof.
 
-from .base import ModeleASR
+Même architecture que Whisper : on réutilise ModeleWhisper, sans jeton de langue forcé.
+Modèle « gated » : accepter les conditions sur sa page Hugging Face et fournir HF_TOKEN.
+"""
+
+from __future__ import annotations
+
+from .whisper_v3 import ModeleWhisper
 
 
-class Kiriku(ModeleASR):
-    def charger(self) -> None:
-        raise NotImplementedError
-
-    def transcrire(self, audio_path: str) -> str:
-        raise NotImplementedError
+class Kiriku(ModeleWhisper):
+    cle = "kiriku"

@@ -24,6 +24,14 @@ venv/
 !/data/processed/**/
 !/data/processed/**/.gitkeep
 
+# Prédictions d'essai (--limite, --model-id)
+/results/predictions/essai/
+
+# Extension VS Code Kaggle Studio (identifiant personnel, sorties téléchargées)
+kaggle.yml
+kernel-metadata.json
+.kaggle-outputs/
+
 # Modèles et caches
 *.bin
 *.pt
