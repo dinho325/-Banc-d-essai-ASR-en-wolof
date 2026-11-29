@@ -47,3 +47,35 @@ def arguments():
     p.add_argument("--tirer-erreurs", action="store_true", help="refaire le tirage des erreurs à annoter")
     p.add_argument("--forcer", action="store_true", help="avec --tirer-erreurs : écraser même un fichier annoté")
     return p.parse_args()
+
+
+def ecrire_resume(chemin: Path, metriques, comparaisons, diagnostics, avertissements) -> None:
+    """resume.md : tableaux prêts à coller dans le README et le rapport."""
+    parties = ["# Résultats\n", "Généré par `scripts/03_evaluer.py`. WER et CER calculés sur tout le corpus ; "
+               "intervalle de confiance à 95 % par bootstrap sur les phrases.\n"]
+    for condition in sorted({m["condition"] for m in metriques}):
+        parties += [f"## Condition {condition}\n", tableau_markdown(metriques, condition), ""]
+    if comparaisons:
+        parties += ["## Comparaisons deux à deux (WER normalisé, bootstrap apparié)\n",
+                    "Écart négatif : A fait mieux que B. Si l'intervalle contient 0, les deux modèles ne sont pas départagés.\n",
+                    "| Condition | Jeu | A | B | Écart A − B | IC 95 % | P(A meilleur) |", "|---|---|---|---|---|---|---|"]
+        for c in comparaisons:
+            parties.append(f"| {c['condition']} | {c['source']} | {c['model_a']} | {c['model_b']} "
+                           f"| {_v(100 * c['ecart_wer'])} pts | {_v(100 * c['ecart_bas'])} / {_v(100 * c['ecart_haut'])} "
+                           f"| {_v(c['proportion_a_meilleur'], 2)} |")
+        parties.append("")
+    if diagnostics:
+        parties += ["## Sorties suspectes (hallucinations)\n",
+                    "Part des phrases dont l'hypothèse contient une autre écriture que l'alphabet latin, est plus de "
+                    "deux fois plus longue que la référence, ou contient une boucle de répétition.\n",
+                    "| Modèle | Condition | Jeu | Autre écriture | Trop longues | Répétitions | Mots produits / attendus "
+                    "| Écritures (phrases) |", "|---|---|---|---|---|---|---|---|"]
+        for d in diagnostics:
+            parties.append(f"| {d['model']} | {d['condition']} | {d['source']} | {_v(100 * d['autre_ecriture'])} % "
+                           f"| {_v(100 * d['trop_longues'])} % | {_v(100 * d['repetitions'])} % "
+                           f"| {_v(d['ratio_longueur'], 2)} | {d['ecritures'] or '–'} |")
+        parties.append("")
+    if avertissements:
+        parties += ["## Avertissements\n"] + [f"- {a}" for a in avertissements] + [""]
+    Path(chemin).parent.mkdir(parents=True, exist_ok=True)
+    Path(chemin).write_text("\n".join(parties), encoding="utf-8")
