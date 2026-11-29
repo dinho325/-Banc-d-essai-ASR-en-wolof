@@ -107,3 +107,39 @@ def preparer_erreurs(lignes, cfg: dict, chemin: Path, tirer: bool, forcer: bool)
     erreurs = E.echantillonner_erreurs(candidates, cfg_e["total"], cfg["seed"], modeles)
     E.ecrire_erreurs(chemin, erreurs)
     return f"{chemin.name} : {len(erreurs)} erreur(s) tirée(s) ({cfg_e['condition']}, graine {cfg['seed']}), à annoter"
+
+
+def main() -> None:
+    args = arguments()
+    cfg = charger_config(args.config)
+    predictions = lire_predictions(args.predictions)
+    if not predictions:
+        sys.exit(f"Aucune prédiction dans {args.predictions} : lancer d'abord scripts/02_transcrire.py")
+    lignes, avertissements = joindre(predictions, lire_manifeste(args.manifeste))
+    print(f"{len(lignes)} prédiction(s) ; modèles : {', '.join(sorted({l['model'] for l in lignes}))}")
+    for a in avertissements:
+        print("  ! " + a)
+
+    b = cfg.get("bootstrap", {})
+    reglages = dict(tirages=b.get("tirages", 1000), niveau=b.get("niveau", 0.95), graine=cfg["seed"])
+    metriques = evaluer(lignes, cfg.get("variantes", ["brute", "normalisee", "souple"]), **reglages)
+    comparaisons = comparer_modeles(lignes, cfg.get("principale", "normalisee"), **reglages)
+    diagnostics = sorted(diagnostiquer(lignes), key=lambda d: (_ordre(d["model"]), d["condition"], d["source"]))
+    dossier_m = args.sortie / "metrics"
+    ecrire_csv(dossier_m / "metriques.csv", metriques, COLONNES_METRIQUES)
+    ecrire_csv(dossier_m / "comparaisons.csv", comparaisons, COLONNES_COMPARAISONS)
+    ecrire_csv(dossier_m / "diagnostics.csv", diagnostics, COLONNES_DIAGNOSTICS)
+    ecrire_resume(dossier_m / "resume.md", metriques, comparaisons, diagnostics, avertissements)
+    print(f"Métriques : {len(metriques)} ligne(s) -> {dossier_m}")
+    for condition in sorted({m["condition"] for m in metriques}):
+        print(f"\nCondition {condition}\n" + tableau_markdown(metriques, condition))
+
+    if not args.sans_figures:
+        for f in produire_figures(metriques, args.sortie / "figures"):
+            print(f"Figure : {f}")
+    print(preparer_erreurs(lignes, cfg, args.sortie / "error_analysis" / "erreurs.csv",
+                           args.tirer_erreurs, args.forcer))
+
+
+if __name__ == "__main__":
+    main()
