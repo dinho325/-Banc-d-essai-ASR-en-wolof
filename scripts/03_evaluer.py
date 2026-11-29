@@ -90,3 +90,20 @@ def produire_figures(metriques, dossier: Path) -> list[Path]:
         F.figure_rtf(metriques, dossier / "rtf.png"),
         F.figure_normalisation(metriques, dossier / "normalisation.png"),
     ]
+
+
+def preparer_erreurs(lignes, cfg: dict, chemin: Path, tirer: bool, forcer: bool) -> str:
+    """Tire l'échantillon des 50 erreurs s'il n'existe pas encore ; ne détruit jamais des annotations."""
+    existantes = E.lire_erreurs(chemin)
+    annotees = [e for e in existantes if (e.get("categorie") or "").strip()]
+    if existantes and not tirer:
+        return f"{chemin.name} : {len(existantes)} erreur(s) déjà tirée(s), {len(annotees)} annotée(s) (inchangé)"
+    if annotees and not forcer:
+        sys.exit(f"{chemin} contient {len(annotees)} annotation(s) : ajouter --forcer pour les écraser")
+    cfg_e = cfg["erreurs"]
+    candidates = [l for l in lignes if l["condition"] == cfg_e["condition"]]
+    presents = {l["model"] for l in candidates}
+    modeles = [m for m in cfg_e.get("modeles") or [] if m in presents] + sorted(presents - set(cfg_e.get("modeles") or []))
+    erreurs = E.echantillonner_erreurs(candidates, cfg_e["total"], cfg["seed"], modeles)
+    E.ecrire_erreurs(chemin, erreurs)
+    return f"{chemin.name} : {len(erreurs)} erreur(s) tirée(s) ({cfg_e['condition']}, graine {cfg['seed']}), à annoter"
