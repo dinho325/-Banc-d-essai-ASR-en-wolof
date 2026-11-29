@@ -10,6 +10,8 @@ librosa
 jiwer
 # recherche de phrases proches (fuite de données)
 rapidfuzz
+# démo
+gradio
 pandas
 pyyaml
 tqdm
