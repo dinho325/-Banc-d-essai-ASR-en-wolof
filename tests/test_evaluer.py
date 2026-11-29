@@ -68,3 +68,33 @@ def test_prediction_hors_manifeste_et_couverture(tmp_path):
     assert any("sans prédiction" in a for a in avert)
     with pytest.raises(ValueError):
         joindre(preds + [dict(preds[0], id="inconnu")], manif)
+
+
+def lancer(racine, *options):
+    return subprocess.run([sys.executable, str(RACINE / "scripts" / "03_evaluer.py"),
+                           "--predictions", str(racine / "predictions"), "--manifeste", str(racine / "test.csv"),
+                           "--sortie", str(racine / "results"), "--sans-figures", *options],
+                          capture_output=True, text=True, encoding="utf-8")
+
+
+def test_script_bout_en_bout_et_annotations_protegees(tmp_path):
+    racine = jeu(tmp_path, n=120)
+    r = lancer(racine)
+    assert r.returncode == 0, r.stderr
+    with open(racine / "results" / "metrics" / "metriques.csv", encoding="utf-8") as f:
+        lecteur = csv.DictReader(f)
+        assert lecteur.fieldnames == COLONNES_METRIQUES and len(list(lecteur)) == 2 * 3
+    for nom in ("comparaisons.csv", "diagnostics.csv", "resume.md"):
+        assert (racine / "results" / "metrics" / nom).exists()
+    chemin = racine / "results" / "error_analysis" / "erreurs.csv"
+    with open(chemin, encoding="utf-8") as f:
+        erreurs = list(csv.DictReader(f))
+    assert len(erreurs) == 50
+    assert [sum(e["model"] == m for e in erreurs) for m in ("mms", "kiriku")] == [25, 25]  # whisper absent
+
+    erreurs[0]["categorie"] = "orthographe"  # une annotation à la main
+    ecrire(chemin, list(erreurs[0]), erreurs)
+    assert lancer(racine).returncode == 0  # relancer ne touche pas au fichier
+    assert lancer(racine, "--tirer-erreurs").returncode != 0  # retirer refusé sans --forcer
+    with open(chemin, encoding="utf-8") as f:
+        assert next(csv.DictReader(f))["categorie"] == "orthographe"
