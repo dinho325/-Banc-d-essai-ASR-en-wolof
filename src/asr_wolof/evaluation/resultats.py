@@ -36,3 +36,26 @@ def lire_predictions(dossier: Path) -> list[dict]:
                 raise ValueError(f"{chemin.name} : colonnes manquantes {sorted(manquantes)}")
             lignes.extend(lecteur)
     return lignes
+
+
+def joindre(predictions, manifeste) -> tuple[list[dict], list[str]]:
+    """Ajoute référence, source et catégorie à chaque prédiction.
+
+    Retourne (lignes, avertissements). Une prédiction absente du manifeste est une erreur ;
+    une ligne du manifeste sans prédiction est signalée (modèle pas encore lancé, par exemple).
+    """
+    lignes, vus = [], defaultdict(set)
+    for p in predictions:
+        cle = (p["id"], p["condition"])
+        if cle not in manifeste:
+            raise ValueError(f"{p['model']} : {cle} absent du manifeste")
+        m = manifeste[cle]
+        vus[(p["model"], p["condition"])].add(p["id"])
+        lignes.append({**p, "reference": m["reference"], "source": m["source"],
+                       "categorie": m.get("categorie") or "standard"})
+    avertissements = []
+    for (modele, condition), ids in sorted(vus.items()):
+        attendus = {i for (i, c) in manifeste if c == condition}
+        if attendus - ids:
+            avertissements.append(f"{modele} {condition} : {len(attendus - ids)} ligne(s) du manifeste sans prédiction")
+    return lignes, avertissements
