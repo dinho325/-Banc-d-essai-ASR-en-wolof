@@ -1,0 +1,27 @@
+"""Diagnostics des sorties : hallucinations repérables sans annotation.
+
+Un WER au-dessus de 100 % signifie que le modèle ajoute des mots. Ces indicateurs disent comment :
+texte dans une autre écriture que l'alphabet latin, sortie bien plus longue que la référence,
+boucle de répétition (défaut connu du décodage glouton de Whisper).
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections import Counter, defaultdict
+
+COLONNES_DIAGNOSTICS = ["model", "condition", "source", "phrases", "autre_ecriture", "trop_longues",
+                        "repetitions", "ratio_longueur", "ecritures"]
+_BOUCLE = re.compile(r"\b(\w+(?:\s+\w+){0,2})(?:\s+\1){3,}")  # un à trois mots répétés au moins 4 fois
+_SEUIL_LONGUEUR = 2.0  # hypothèse plus de deux fois plus longue que la référence (en mots)
+
+
+def ecritures(texte: str) -> Counter:
+    """Écritures des lettres du texte, d'après leur nom Unicode (LATIN, ETHIOPIC, KHMER…)."""
+    return Counter(unicodedata.name(c, "INCONNU ?").split()[0] for c in texte if c.isalpha())
+
+
+def autre_ecriture(texte: str) -> set[str]:
+    """Écritures autres que latine présentes dans le texte (vide si tout est latin)."""
+    return {e for e in ecritures(texte) if e != "LATIN"}
