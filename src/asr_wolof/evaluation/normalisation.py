@@ -54,3 +54,8 @@ def retirer_accents(texte: str) -> str:
 def reduire_doubles(texte: str) -> str:
     """Lettres doublées ramenées à une seule (aa → a, ll → l)."""
     return _DOUBLEE.sub(r"\1", texte)
+
+
+def normaliser_souple(texte: str) -> str:
+    """Normalisation principale, puis sans accents ni lettres doublées."""
+    return reduire_doubles(retirer_accents(normaliser(texte)))
