@@ -89,3 +89,23 @@ def test_degradation_coupe_au_dessus_de_4_khz():
     assert len(sortie_grave) == sr
     assert np.sqrt(np.mean(sortie_grave**2)) > 0.6  # 1 kHz conservé (efficace d'un sinus ≈ 0,707)
     assert np.sqrt(np.mean(sortie_aigu**2)) < 0.05  # 6 kHz supprimé
+
+
+def test_m4a_lu_par_ffmpeg_quand_soundfile_echoue(tmp_path, monkeypatch):
+    import soundfile as sf
+
+    from asr_wolof.data import preparation
+
+    entree = tmp_path / "groupe_001.m4a"
+    entree.write_bytes(b"\x00\x00\x00\x18ftypM4A ")  # soundfile ne lit pas ce conteneur
+    appels = []
+
+    def faux_ffmpeg(chemin, frequence):
+        appels.append((chemin, frequence))
+        return np.zeros(frequence, dtype=np.float32)
+
+    monkeypatch.setattr(preparation, "decoder_ffmpeg", faux_ffmpeg)
+    duree = preparation.convertir_audio(entree, tmp_path / "groupe_001.wav")
+    assert appels == [(entree, 16000)]
+    assert duree == pytest.approx(1.0)
+    assert sf.info(tmp_path / "groupe_001.wav").samplerate == 16000
