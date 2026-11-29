@@ -24,6 +24,9 @@ venv/
 !/data/processed/**/
 !/data/processed/**/.gitkeep
 
+# Prédictions d'essai (--limite, --model-id)
+/results/predictions/essai/
+
 # Modèles et caches
 *.bin
 *.pt
