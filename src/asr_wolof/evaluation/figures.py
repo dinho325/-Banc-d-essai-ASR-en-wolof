@@ -14,6 +14,10 @@ ENCRE, ENCRE_2, GRILLE, AXE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 CONDITIONS = {"16k": ("16 kHz", "#257de0"), "8k": ("8 kHz (téléphone)", "#f47230")}
 VARIANTES = {"brute": ("brute", "#84b9f3"), "normalisee": ("normalisée", "#257de0"),
              "souple": ("souple", "#0f4a96")}  # rampe ordinale : du plus strict au plus tolérant
+CATEGORIES = {"orthographe": "#257de0", "mot_francais": "#f47230", "nombre": "#00b894",
+              "nom_propre": "#f2a600", "mot_manquant": "#ee7fac", "autre": "#008a17"}
+LIBELLES = {"orthographe": "orthographe", "mot_francais": "mot français", "nombre": "nombre",
+            "nom_propre": "nom propre", "mot_manquant": "mot manquant", "autre": "autre"}
 
 
 def _pyplot():
@@ -152,4 +156,33 @@ def figure_normalisation(metriques, chemin: Path, condition: str = "16k", source
     ax.yaxis.set_major_formatter(lambda v, _: f"{100 * v:.0f} %")
     _legende(ax, "normalisation")
     _titre(fig, f"Effet de la normalisation ({NOMS_SOURCES.get(source, source)}, {CONDITIONS[condition][0]})")
+    return _enregistrer(fig, chemin)
+
+
+def figure_categories(comptes, chemin: Path, categories=None) -> Path:
+    """Erreurs annotées : une barre empilée par modèle, segments par catégorie, effectif écrit dessus."""
+    plt = _pyplot()
+    categories = [c for c in (categories or CATEGORIES) if any(k[1] == c for k in comptes)]
+    modeles = sorted({k[0] for k in comptes}, key=_ordre)
+    fig, ax = plt.subplots(figsize=(6.4, 0.6 + 0.55 * len(modeles)))
+    ax.grid(axis="x")
+    ax.grid(axis="y", visible=False)
+    from matplotlib.patches import Patch
+
+    for i, modele in enumerate(modeles):
+        gauche = 0
+        for c in categories:
+            n = comptes.get((modele, c), 0)
+            if not n:
+                continue
+            ax.barh(i, n, left=gauche, height=0.6, color=CATEGORIES.get(c, ENCRE_2), edgecolor="white", linewidth=2)
+            ax.text(gauche + n / 2, i, str(n), ha="center", va="center", fontsize=8, color=ENCRE)
+            gauche += n
+    ax.set_yticks(range(len(modeles)), [NOMS.get(m, m).replace("`", "") for m in modeles])
+    ax.invert_yaxis()
+    ax.set_xlabel("erreurs annotées")
+    ax.legend([Patch(color=CATEGORIES.get(c, ENCRE_2)) for c in categories],  # ordre fixe des catégories
+              [LIBELLES.get(c, c) for c in categories], loc="upper left", bbox_to_anchor=(0, -0.28),
+              ncol=3, fontsize=8)
+    _titre(fig, "Analyse des erreurs par catégorie")
     return _enregistrer(fig, chemin)
