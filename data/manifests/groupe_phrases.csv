@@ -1,19 +1,19 @@
 id,reference,categorie,locuteur,relecteur
-groupe_001,,standard,L1,
-groupe_002,,standard,L1,
-groupe_003,,standard,L1,
-groupe_004,,standard,L1,
-groupe_005,,standard,L1,
-groupe_006,,standard,L1,
-groupe_007,,standard,L1,
-groupe_008,,standard,L1,
-groupe_009,,standard,L1,
-groupe_010,,standard,L1,
-groupe_011,,standard,L1,
-groupe_012,,standard,L1,
-groupe_013,,standard,L1,
-groupe_014,,standard,L1,
-groupe_015,,standard,L1,
+groupe_001,"Démb, dama dem Pikine seeti sama xarit Moussa.",standard,L3,L2
+groupe_002,Sama rakk am na fukk ak juróom ñaari at.,standard,L1,L2
+groupe_003,"Dinaa dem Tuubaa ci àjjuma bi, ak sama yaay.",standard,L3,L2
+groupe_004,Awa dafa jënd ñetti téere ak ñaari kayit.,standard,L1,L2
+groupe_005,"Suba, dinañu dem Ndar ngir seeti sunu maam.",standard,L1,L2
+groupe_006,Sama baay dafa liggéey ci benn bank ci Dakar.,standard,L3,L2
+groupe_007,Dama jóge kër gi ci juróom ñaari waxtu.,standard,L1,L2
+groupe_008,Magal gi dina am ci weeru Safar.,standard,L3,L2
+groupe_009,Am na ñaar fukki ndongo ci sunu kalaas bi.,standard,L3,L2
+groupe_010,Dama am réunion importante suba ak sama responsable.,code_switching,L3,L2
+groupe_011,Yónnee ma document bi par mail avant dix heures.,code_switching,L1,L2
+groupe_012,"Connexion internet bi dafa lent, mënuma télécharger fichier bi.",code_switching,L3,L2
+groupe_013,"Mburu mi ak meew mi, ñaar fukki dërëm la.",montant,L1,L2
+groupe_014,Dama jënd ceeb bi juróom téeméeri dërëm.,montant,L3,L2
+groupe_015,Sama yaay jox na ma junni dërëm ngir ma dem marse.,montant,L1,L2
 groupe_016,,standard,L1,
 groupe_017,,standard,L1,
 groupe_018,,standard,L2,
