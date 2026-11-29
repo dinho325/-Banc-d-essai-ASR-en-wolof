@@ -89,3 +89,27 @@ def intervalle_bootstrap(references, hypotheses, tirages: int = 1000, niveau: fl
     taux = erreurs[tirage].sum(axis=1) / longueurs[tirage].sum(axis=1)
     alpha = (1 - niveau) / 2
     return float(np.quantile(taux, alpha)), float(np.quantile(taux, 1 - alpha))
+
+
+def comparer_bootstrap(references, hypotheses_a, hypotheses_b, tirages: int = 1000,
+                       niveau: float = 0.95, graine: int = 42) -> dict:
+    """Compare deux modèles sur les mêmes phrases (bootstrap apparié).
+
+    Retourne l'écart de WER (a − b), son intervalle, et la proportion des tirages où a fait mieux
+    que b (les égalités comptent pour moitié). Proche de 0,5 : pas de différence nette.
+    """
+    import numpy as np
+
+    erreurs_a, longueurs = comptes_par_phrase(references, hypotheses_a)
+    erreurs_b, _ = comptes_par_phrase(references, hypotheses_b)
+    rng = np.random.default_rng(graine)
+    tirage = rng.integers(0, len(longueurs), size=(tirages, len(longueurs)))
+    n = longueurs[tirage].sum(axis=1)
+    ecart = (erreurs_a[tirage].sum(axis=1) - erreurs_b[tirage].sum(axis=1)) / n
+    alpha = (1 - niveau) / 2
+    return {
+        "ecart_wer": float((erreurs_a.sum() - erreurs_b.sum()) / longueurs.sum()),
+        "ecart_bas": float(np.quantile(ecart, alpha)),
+        "ecart_haut": float(np.quantile(ecart, 1 - alpha)),
+        "proportion_a_meilleur": float(np.mean(ecart < 0) + 0.5 * np.mean(ecart == 0)),
+    }
