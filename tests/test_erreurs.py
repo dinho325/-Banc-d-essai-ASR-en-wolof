@@ -29,3 +29,18 @@ def test_segments_erreur():
     assert segments_erreur("a b c d", "a x c") == [("substitute", "b", "x"), ("delete", "d", "")]
     assert segments_erreur("a b", "a b z") == [("insert", "", "z")]
     assert segments_erreur("a b", "a b") == []
+
+
+def test_echantillon_equilibre_reproductible_et_seulement_des_erreurs():
+    e = echantillonner_erreurs(predictions(), total=50, seed=42, modeles=["whisper", "mms", "kiriku"])
+    assert Counter(x["model"] for x in e) == {"whisper": 17, "mms": 17, "kiriku": 16}
+    assert all(int(x["id"][-4:]) % 3 for x in e)  # aucune phrase juste
+    assert all(x["segment_ref"] or x["segment_hyp"] for x in e)
+    assert all(x["categorie"] == "" for x in e)
+    assert e == echantillonner_erreurs(predictions(), total=50, seed=42, modeles=["whisper", "mms", "kiriku"])
+    assert e != echantillonner_erreurs(predictions(), total=50, seed=7, modeles=["whisper", "mms", "kiriku"])
+
+
+def test_pas_assez_d_erreurs():
+    with pytest.raises(ValueError):
+        echantillonner_erreurs(predictions(n=6), total=50)
