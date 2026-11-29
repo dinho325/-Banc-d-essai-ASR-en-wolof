@@ -6,5 +6,5 @@ mms:
   model_id: facebook/mms-1b-all
   target_lang: wol
 kiriku:
-  model_id: AIHubSN/Kiriku-Wolof-ASR   # la fiche montre aussi AIHubSN/kiriku-ASR : à vérifier
+  model_id: AIHubSN/Kiriku-Wolof-ASR   # vérifié : AIHubSN/kiriku-ASR redirige vers ce dépôt (même modèle)
   language: null      # prévu sans jeton de langue forcé
