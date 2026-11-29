@@ -39,7 +39,7 @@ Le script affiche, à la fin, les différences avec les manifestes déjà prése
 - Phrases rédigées par le groupe (pas copiées d'un corpus public), réparties entre les 3 membres.
 - Inclure des nombres, des noms propres et des mots français courants ; quelques phrases mêlant wolof et français (`categorie = code_switching`) et des montants en dërëm (`categorie = montant`).
 - Chaque personne enregistrée signe un accord écrit avant tout enregistrement.
-- Format : WAV mono, 16 kHz ou plus, nommé `groupe_001.wav` (`.m4a`, `.mp3`, `.flac`, `.ogg` acceptés, convertis par le script). Déposer les fichiers dans `raw/groupe/` (via un Drive partagé, jamais dans git).
+- Format : WAV mono, 16 kHz ou plus, nommé `groupe_001.wav` (`.m4a`, `.mp3`, `.flac`, `.ogg` acceptés, convertis par le script ; le `.m4a` des téléphones passe par FFmpeg, déjà présent sur Colab). Déposer les fichiers dans `raw/groupe/` (via un Drive partagé, jamais dans git).
 - Faire relire chaque transcription de référence par un second membre (colonne `relecteur`).
 - Compléter `manifests/groupe_phrases.csv`. Une phrase n'entre dans `test.csv` que si sa référence est remplie **et** son audio présent.
 
