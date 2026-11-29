@@ -114,8 +114,9 @@ Règles du projet :
 Prérequis : Python 3.10 à 3.13, Git, FFmpeg. Un GPU est fortement conseillé.
 
 ```bash
-git clone <URL_DU_DEPOT>
-cd <NOM_DU_DOSSIER>
+# le nom du dépôt commence par « - » : le cloner dans un dossier au nom simple
+git clone https://github.com/dinho325/-Banc-d-essai-ASR-en-wolof.git asr-wolof
+cd asr-wolof
 
 python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell : .venv\Scripts\Activate.ps1
@@ -123,7 +124,7 @@ source .venv/bin/activate        # Windows PowerShell : .venv\Scripts\Activate.p
 pip install -r requirements.txt
 pip install -e .
 
-hf auth login                    # nécessaire pour Kiriku (accepter d'abord les conditions sur sa page)
+cp .env.example .env             # puis y coller HF_TOKEN (ou : hf auth login)
 ```
 
 ## Utilisation
