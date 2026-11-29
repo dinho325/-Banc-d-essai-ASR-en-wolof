@@ -79,3 +79,14 @@ def ecrire_resume(chemin: Path, metriques, comparaisons, diagnostics, avertissem
         parties += ["## Avertissements\n"] + [f"- {a}" for a in avertissements] + [""]
     Path(chemin).parent.mkdir(parents=True, exist_ok=True)
     Path(chemin).write_text("\n".join(parties), encoding="utf-8")
+
+
+def produire_figures(metriques, dossier: Path) -> list[Path]:
+    from asr_wolof.evaluation import figures as F
+
+    return [
+        F.figure_barres(metriques, "wer", dossier / "wer.png", "WER normalisé par modèle (barre = IC 95 %)"),
+        F.figure_barres(metriques, "cer", dossier / "cer.png", "CER normalisé par modèle"),
+        F.figure_rtf(metriques, dossier / "rtf.png"),
+        F.figure_normalisation(metriques, dossier / "normalisation.png"),
+    ]
