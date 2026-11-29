@@ -34,3 +34,27 @@ def repetition(texte: str) -> bool:
 
 def trop_longue(reference: str, hypothese: str, seuil: float = _SEUIL_LONGUEUR) -> bool:
     return len(hypothese.split()) > seuil * max(1, len(reference.split()))
+
+
+def diagnostiquer(lignes) -> list[dict]:
+    """Une ligne par (modèle, condition, source) : proportions de sorties suspectes."""
+    groupes = defaultdict(list)
+    for l in lignes:
+        groupes[(l["model"], l["condition"], l["source"])].append(l)
+    sorties = []
+    for (modele, condition, source), g in groupes.items():
+        etrangeres = Counter()
+        for l in g:
+            etrangeres.update(autre_ecriture(l["hypothesis"]))
+        n = len(g)
+        mots_ref = sum(len(l["reference"].split()) for l in g)
+        mots_hyp = sum(len(l["hypothesis"].split()) for l in g)
+        sorties.append({
+            "model": modele, "condition": condition, "source": source, "phrases": n,
+            "autre_ecriture": sum(bool(autre_ecriture(l["hypothesis"])) for l in g) / n,
+            "trop_longues": sum(trop_longue(l["reference"], l["hypothesis"]) for l in g) / n,
+            "repetitions": sum(repetition(l["hypothesis"]) for l in g) / n,
+            "ratio_longueur": mots_hyp / mots_ref if mots_ref else float("nan"),
+            "ecritures": " ".join(f"{e.lower()}:{k}" for e, k in etrangeres.most_common()),
+        })
+    return sorties
