@@ -29,3 +29,15 @@ def test_espaces_et_valeurs_vides():
 
 def test_brute_garde_casse_et_ponctuation():
     assert normaliser_brut("  Démb,  dama dem. ") == "Démb, dama dem."
+
+
+def test_souple_sans_accents_ni_doubles_mais_garde_n_tilde_et_chiffres():
+    assert retirer_accents("dërëm àjjuma ñaar ŋaam") == "derem ajjuma ñaar ŋaam"
+    assert reduire_doubles("baatu laaf 100") == "batu laf 100"
+    assert normaliser_souple("Bàyyéko, ñaari junni") == "bayeko ñari juni"
+
+
+def test_variantes_par_nom():
+    assert obtenir("normalisee") is normaliser
+    with pytest.raises(ValueError):
+        obtenir("inconnue")
