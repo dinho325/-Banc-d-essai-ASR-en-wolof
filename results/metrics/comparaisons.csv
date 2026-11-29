@@ -1,0 +1,7 @@
+condition,source,model_a,model_b,ecart_wer,ecart_bas,ecart_haut,proportion_a_meilleur,phrases
+16k,fleurs,whisper,mms,1.0213,0.8272,1.2333,0.0000,368
+16k,fleurs,whisper,kiriku,1.0388,0.8419,1.2459,0.0000,368
+16k,fleurs,mms,kiriku,0.0175,0.0023,0.0315,0.0115,368
+8k,fleurs,whisper,mms,0.8606,0.7237,1.0285,0.0000,368
+8k,fleurs,whisper,kiriku,0.8709,0.7332,1.0380,0.0000,368
+8k,fleurs,mms,kiriku,0.0103,-0.0069,0.0253,0.1235,368
