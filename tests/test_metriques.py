@@ -41,3 +41,26 @@ def test_facteur_temps_reel():
     assert facteur_temps_reel([1.0, 3.0], [10.0, 30.0]) == pytest.approx(0.1)
     with pytest.raises(ValueError):
         facteur_temps_reel([1.0], [0.0])
+
+
+def test_comptes_par_phrase():
+    erreurs, longueurs = comptes_par_phrase(["a b c", "d"], ["a c", "e f"])
+    assert erreurs.tolist() == [1, 2] and longueurs.tolist() == [3, 1]
+
+
+def test_intervalle_bootstrap_encadre_le_wer_et_est_reproductible():
+    refs = [f"m{i} n{i} o{i}" for i in range(40)]
+    hyps = [r if i % 4 else "x " + r for i, r in enumerate(refs)]
+    wer = calculer_metriques(refs, hyps)["wer"]
+    bas, haut = intervalle_bootstrap(refs, hyps, tirages=500, graine=1)
+    assert bas <= wer <= haut and bas < haut
+    assert (bas, haut) == intervalle_bootstrap(refs, hyps, tirages=500, graine=1)
+
+
+def test_comparaison_appariee():
+    refs = [f"m{i} n{i}" for i in range(30)]
+    parfait, mauvais = list(refs), ["z" for _ in refs]
+    r = comparer_bootstrap(refs, parfait, mauvais, tirages=300)
+    assert r["ecart_wer"] == pytest.approx(-1.0) and r["proportion_a_meilleur"] == 1.0
+    egal = comparer_bootstrap(refs, mauvais, mauvais, tirages=300)
+    assert egal["ecart_wer"] == 0 and egal["proportion_a_meilleur"] == 0.5
