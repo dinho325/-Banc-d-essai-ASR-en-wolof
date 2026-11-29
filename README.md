@@ -155,7 +155,7 @@ Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'ac
 
 ## Utilisation
 
-> État : `01` et `02` sont opérationnels ; `03` est encore un squelette.
+> État : `01` à `04` sont opérationnels.
 
 ```bash
 python scripts/01_preparer_donnees.py            # FLEURS + fuite + groupe -> audio 16k/8k et data/manifests/ (détails : data/README.md)
