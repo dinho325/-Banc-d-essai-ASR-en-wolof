@@ -170,6 +170,12 @@ python scripts/03_evaluer.py
 - Réglages identiques pour Whisper et Kiriku : `task: transcribe`, pas de langue forcée (`language: null`, détection automatique), décodage glouton (`num_beams: 1`), float16 sur GPU. MMS : adaptateur `wol`, décodage CTC glouton, float32. Voir [`configs/models.yaml`](configs/models.yaml).
 - Essais : `--limite N` (5 fichiers par exemple) ; `--model-id openai/whisper-tiny --device cpu` pour tester la chaîne sans GPU. Les essais sont écrits dans `results/predictions/essai/`.
 
+### Évaluation (`03_evaluer.py`, `04_resumer_erreurs.py`)
+
+- Lit toutes les prédictions `results/predictions/<modele>_<condition>.csv` et le manifeste ; signale les lignes du manifeste sans prédiction. Environ 7 s sur CPU pour 2 208 prédictions.
+- Écrit dans `results/metrics/` : `metriques.csv` (une ligne par modèle, condition, jeu, catégorie et normalisation), `comparaisons.csv` (bootstrap apparié), `diagnostics.csv` (hallucinations) et `resume.md` (tableaux prêts à copier) ; les figures dans `results/figures/`. Détail des fichiers : [`results/README.md`](results/README.md).
+- Réglages dans [`configs/eval.yaml`](configs/eval.yaml) : variantes de normalisation, bootstrap, taille et répartition de l'échantillon d'erreurs.
+
 ### Démo (`demo_gradio.py`)
 
 ```bash
