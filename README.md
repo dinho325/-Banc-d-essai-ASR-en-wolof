@@ -137,10 +137,10 @@ Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'ac
 
 ## Utilisation
 
-> Les scripts sont pour l'instant des squelettes : chaque membre complète sa partie.
+> État : `01_preparer_donnees.py` est opérationnel ; `02` et `03` sont encore des squelettes.
 
 ```bash
-python scripts/01_preparer_donnees.py
+python scripts/01_preparer_donnees.py            # FLEURS + fuite + groupe -> audio 16k/8k et data/manifests/ (détails : data/README.md)
 python scripts/02_transcrire.py --model whisper
 python scripts/02_transcrire.py --model mms
 python scripts/02_transcrire.py --model kiriku
