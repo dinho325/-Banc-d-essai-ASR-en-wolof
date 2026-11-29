@@ -49,3 +49,8 @@ def retirer_accents(texte: str) -> str:
         else:
             sortie.append("".join(x for x in unicodedata.normalize("NFD", c) if not unicodedata.combining(x)))
     return unicodedata.normalize("NFC", "".join(sortie))
+
+
+def reduire_doubles(texte: str) -> str:
+    """Lettres doublées ramenées à une seule (aa → a, ll → l)."""
+    return _DOUBLEE.sub(r"\1", texte)
