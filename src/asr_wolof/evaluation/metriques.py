@@ -41,3 +41,10 @@ def calculer_metriques(references, hypotheses) -> dict:
         "phrases": len(refs),
         "phrases_ignorees": ignorees,
     }
+
+
+def wer_phrase(reference: str, hypothese: str) -> float:
+    """WER d'une seule phrase (pour trier ou repérer les erreurs, pas pour les scores)."""
+    import jiwer
+
+    return jiwer.wer(reference, hypothese)
