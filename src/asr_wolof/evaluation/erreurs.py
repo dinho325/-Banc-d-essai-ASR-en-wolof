@@ -31,3 +31,16 @@ def ecrire_erreurs(chemin: Path, erreurs: list[dict]) -> None:
         w = csv.DictWriter(f, fieldnames=COLONNES_ERREURS, lineterminator="\n")
         w.writeheader()
         w.writerows({c: e.get(c, "") for c in COLONNES_ERREURS} for e in erreurs)
+
+
+def segments_erreur(reference: str, hypothese: str) -> list[tuple[str, str, str]]:
+    """Segments où l'hypothèse diffère de la référence : (type, segment_ref, segment_hyp).
+
+    type vaut substitute, delete ou insert (alignement de jiwer, sur des mots).
+    """
+    import jiwer
+
+    o = jiwer.process_words(reference, hypothese)
+    ref, hyp = o.references[0], o.hypotheses[0]
+    return [(b.type, " ".join(ref[b.ref_start_idx:b.ref_end_idx]), " ".join(hyp[b.hyp_start_idx:b.hyp_end_idx]))
+            for b in o.alignments[0] if b.type != "equal"]
