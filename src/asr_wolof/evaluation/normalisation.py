@@ -38,3 +38,14 @@ def normaliser(texte: str) -> str:
     """NFC, minuscules, ponctuation et espaces ; conserve les accents du wolof."""
     t = unicodedata.normalize("NFC", str(texte or "")).lower()
     return espaces(_sans_ponctuation(t))
+
+
+def retirer_accents(texte: str) -> str:
+    """Retire les diacritiques (é → e, ë → e, à → a) mais garde ñ et ŋ."""
+    sortie = []
+    for c in texte:
+        if c in LETTRES_WOLOF:
+            sortie.append(c)
+        else:
+            sortie.append("".join(x for x in unicodedata.normalize("NFD", c) if not unicodedata.combining(x)))
+    return unicodedata.normalize("NFC", "".join(sortie))
