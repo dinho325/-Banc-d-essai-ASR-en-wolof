@@ -137,15 +137,20 @@ Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'ac
 
 ## Utilisation
 
-> État : `01_preparer_donnees.py` est opérationnel ; `02` et `03` sont encore des squelettes.
+> État : `01` et `02` sont opérationnels ; `03` est encore un squelette.
 
 ```bash
 python scripts/01_preparer_donnees.py            # FLEURS + fuite + groupe -> audio 16k/8k et data/manifests/ (détails : data/README.md)
-python scripts/02_transcrire.py --model whisper
-python scripts/02_transcrire.py --model mms
-python scripts/02_transcrire.py --model kiriku
+python scripts/02_transcrire.py --model whisper  # puis --model mms, --model kiriku ; ajouter --condition 8k
 python scripts/03_evaluer.py
 ```
+
+### Transcription (`02_transcrire.py`)
+
+- Un modèle par exécution ; sortie `results/predictions/<modele>_<condition>.csv`, écrite ligne par ligne. Relancer la même commande reprend après la dernière ligne (utile quand Colab coupe).
+- Temps mesuré : inférence seule, après un tour de chauffe, GPU synchronisé avant et après ; chargement du modèle et lecture du fichier exclus.
+- Réglages identiques pour Whisper et Kiriku : `task: transcribe`, pas de langue forcée (`language: null`, détection automatique), décodage glouton (`num_beams: 1`), float16 sur GPU. MMS : adaptateur `wol`, décodage CTC glouton, float32. Voir [`configs/models.yaml`](configs/models.yaml).
+- Essais : `--limite N` (5 fichiers par exemple) ; `--model-id openai/whisper-tiny --device cpu` pour tester la chaîne sans GPU. Les essais sont écrits dans `results/predictions/essai/`.
 
 ## Équipe et branches
 
