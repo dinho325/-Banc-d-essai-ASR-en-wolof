@@ -129,7 +129,7 @@ python scripts/03_evaluer.py
 
 | Membre | Nom | Branche | Responsabilité | Dossiers |
 |---|---|---|---|---|
-| 1 | _@dinho325_ | `	@dinho325/donnees` | Jeu de test, enregistrements, 8 kHz, fuite de données | `data/`, `src/asr_wolof/data/` |
+| 1 | _@dinho325_ | `@dinho325/donnees` | Jeu de test, enregistrements, 8 kHz, fuite de données | `data/`, `src/asr_wolof/data/` |
 | 2 | _@maigadems_ | `@maigadems/modeles` | Les trois modèles, temps de calcul | `configs/models.yaml`, `src/asr_wolof/models/` |
 | 3 | _@yohanfredyh_ | `@yohanfredyh/evaluation` | Normalisation, WER/CER, erreurs, figures | `configs/eval.yaml`, `src/asr_wolof/evaluation/`, `results/`, `tests/` |
 
