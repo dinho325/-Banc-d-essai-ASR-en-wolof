@@ -72,3 +72,20 @@ def comptes_par_phrase(references, hypotheses, unite: str = "mot"):
         erreurs.append(o.substitutions + o.deletions + o.insertions)
         longueurs.append(o.hits + o.substitutions + o.deletions)
     return np.array(erreurs, dtype=float), np.array(longueurs, dtype=float)
+
+
+def intervalle_bootstrap(references, hypotheses, tirages: int = 1000, niveau: float = 0.95,
+                         graine: int = 42, unite: str = "mot") -> tuple[float, float]:
+    """Intervalle de confiance du taux d'erreur du corpus (bootstrap percentile sur les phrases).
+
+    Avec peu de phrases (le jeu du groupe), l'intervalle est large : deux modèles dont les
+    intervalles se recouvrent largement ne sont pas départagés.
+    """
+    import numpy as np
+
+    erreurs, longueurs = comptes_par_phrase(references, hypotheses, unite)
+    rng = np.random.default_rng(graine)
+    tirage = rng.integers(0, len(erreurs), size=(tirages, len(erreurs)))
+    taux = erreurs[tirage].sum(axis=1) / longueurs[tirage].sum(axis=1)
+    alpha = (1 - niveau) / 2
+    return float(np.quantile(taux, alpha)), float(np.quantile(taux, 1 - alpha))
