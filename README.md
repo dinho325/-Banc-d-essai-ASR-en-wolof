@@ -156,6 +156,15 @@ python scripts/03_evaluer.py
 - Réglages identiques pour Whisper et Kiriku : `task: transcribe`, pas de langue forcée (`language: null`, détection automatique), décodage glouton (`num_beams: 1`), float16 sur GPU. MMS : adaptateur `wol`, décodage CTC glouton, float32. Voir [`configs/models.yaml`](configs/models.yaml).
 - Essais : `--limite N` (5 fichiers par exemple) ; `--model-id openai/whisper-tiny --device cpu` pour tester la chaîne sans GPU. Les essais sont écrits dans `results/predictions/essai/`.
 
+### Démo (`demo_gradio.py`)
+
+```bash
+python scripts/demo_gradio.py --share            # lien public temporaire (Colab, Kaggle interactif)
+python scripts/demo_gradio.py --modeles mms kiriku
+```
+
+Un audio (micro ou fichier) est transcrit par chaque modèle coché, côte à côte : transcription, langue détectée par Whisper et Kiriku, temps d'inférence, RTF. Option « Simuler le téléphone (8 kHz) ». Avec le texte attendu, un WER et un CER **indicatifs** (normalisation simple) ; les scores officiels restent ceux de `03_evaluer.py`. Les trois modèles tiennent ensemble sur un T4 (~10 Go) ; ils sont chargés au premier passage et gardés en mémoire. Les exemples FLEURS apparaissent si `01_preparer_donnees.py` a été lancé.
+
 ## Équipe et branches
 
 | Membre | Nom | Branche | Responsabilité | Dossiers |
