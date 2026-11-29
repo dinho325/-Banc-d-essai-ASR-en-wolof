@@ -86,12 +86,47 @@ def lire_groupe(phrases_csv: Path, dossier_audio: Path) -> tuple[list[dict], lis
     return pretes, avertissements
 
 
-def convertir_audio(entree: Path, sortie: Path, frequence: int = 16000) -> float:
-    """Convertit en WAV mono PCM 16 bits à `frequence`. Retourne la durée en secondes."""
+def decoder_ffmpeg(entree: Path, frequence: int = 16000):
+    """Décode n'importe quel format lu par FFmpeg (m4a des téléphones…) en mono float32.
+
+    L'exécutable est pris dans la variable FFMPEG, sinon dans le PATH.
+    """
+    import os
+    import shutil
+    import subprocess
+
+    import numpy as np
+
+    exe = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
+    if not exe:
+        raise RuntimeError(f"{entree} : format non lu par soundfile et FFmpeg introuvable "
+                           "(l'installer, ou définir la variable FFMPEG)")
+    r = subprocess.run([exe, "-nostdin", "-loglevel", "error", "-i", str(entree),
+                        "-ac", "1", "-ar", str(frequence), "-f", "f32le", "-"],
+                       capture_output=True)
+    if r.returncode:
+        raise RuntimeError(f"FFmpeg n'a pas pu lire {entree} : "
+                           f"{r.stderr.decode('utf-8', 'replace').strip()}")
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
+def lire_audio(entree: Path, frequence: int = 16000):
+    """Lit un fichier audio en mono à `frequence` : soundfile (wav, flac, mp3, ogg), sinon FFmpeg."""
     import librosa
     import soundfile as sf
 
-    signal, _ = librosa.load(entree, sr=frequence, mono=True)
+    try:
+        signal, _ = librosa.load(entree, sr=frequence, mono=True)
+        return signal
+    except sf.LibsndfileError:
+        return decoder_ffmpeg(entree, frequence)
+
+
+def convertir_audio(entree: Path, sortie: Path, frequence: int = 16000) -> float:
+    """Convertit en WAV mono PCM 16 bits à `frequence`. Retourne la durée en secondes."""
+    import soundfile as sf
+
+    signal = lire_audio(entree, frequence)
     Path(sortie).parent.mkdir(parents=True, exist_ok=True)
     sf.write(sortie, signal, frequence, subtype="PCM_16")
     return len(signal) / frequence
