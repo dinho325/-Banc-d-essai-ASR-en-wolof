@@ -120,7 +120,9 @@ def main() -> None:
     # 4. Groupe
     print("[4/6] Phrases du groupe")
     groupe, avertissements = lire_groupe(manifestes / "groupe_phrases.csv", RACINE / "data" / "raw" / "groupe")
-    print(f"  {len(groupe)} prête(s) sur 50")
+    redigees = [l for l in lire_csv(manifestes / "groupe_phrases.csv") if (l.get("reference") or "").strip()]
+    print(f"  {len(groupe)} prête(s) (référence + audio) ; {len(redigees)} rédigée(s) "
+          f"sur {len(lire_csv(manifestes / 'groupe_phrases.csv'))} lignes")
     if avertissements:
         print(f"  {len(avertissements)} avertissement(s), par exemple : {avertissements[0]}")
 
