@@ -90,7 +90,7 @@ Règles du projet :
 │   ├── models/                  # un fichier par modèle
 │   └── evaluation/              # normalisation, métriques, erreurs
 ├── scripts/                 # points d'entrée du pipeline
-├── notebooks/               # exploration
+├── notebooks/               # colab.ipynb (exécution de référence), exploration
 ├── results/                 # prédictions, métriques, erreurs, figures
 ├── reports/                 # rapport final
 └── tests/
