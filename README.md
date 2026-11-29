@@ -81,6 +81,8 @@ Chaque WER est accompagné d'un **intervalle de confiance à 95 %** (bootstrap s
 | `mot_manquant` | Mot absent de la transcription |
 | `autre` | Tout le reste (à commenter) |
 
+**Procédure.** `03_evaluer.py` tire l'échantillon une seule fois (condition 16k, graine 42) dans [`results/error_analysis/erreurs.csv`](results/error_analysis/erreurs.csv) : phrases fausses seulement, un segment d'erreur par phrase (`segment_ref` → `segment_hyp`). Chacun remplit `categorie`, `annotateur` (L1, L2, L3) et `commentaire`, puis `python scripts/04_resumer_erreurs.py` compte les erreurs par modèle et catégorie et trace la figure. Un fichier annoté n'est jamais écrasé (nouveau tirage seulement avec `--tirer-erreurs --forcer`).
+
 ## Extensions
 
 - [ ] Phrases mélangeant wolof et français (`data/extensions/code_switching/`)
