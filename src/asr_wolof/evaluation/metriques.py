@@ -57,3 +57,18 @@ def facteur_temps_reel(temps_s, durees_s) -> float:
     if total <= 0:
         raise ValueError("durée audio totale nulle")
     return sum(temps_s) / total
+
+
+def comptes_par_phrase(references, hypotheses, unite: str = "mot"):
+    """Erreurs et longueur de référence de chaque phrase (tableaux numpy), en mots ou en caractères."""
+    import jiwer
+    import numpy as np
+
+    refs, hyps, _ = _paires_valides(references, hypotheses)
+    traiter = jiwer.process_words if unite == "mot" else jiwer.process_characters
+    erreurs, longueurs = [], []
+    for r, h in zip(refs, hyps):
+        o = traiter(r, h)
+        erreurs.append(o.substitutions + o.deletions + o.insertions)
+        longueurs.append(o.hits + o.substitutions + o.deletions)
+    return np.array(erreurs, dtype=float), np.array(longueurs, dtype=float)
