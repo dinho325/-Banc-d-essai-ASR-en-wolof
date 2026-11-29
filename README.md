@@ -21,13 +21,13 @@ flowchart LR
 
 ## Modèles comparés
 
-| Clé | Modèle | Base | À savoir |
-|---|---|---|---|
-| `whisper` | [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) | Whisper | Le wolof (`wo`) **ne figure pas** dans la liste des langues de Whisper : le réglage de langue doit être documenté. |
-| `mms` | [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all) + adaptateur `wol` | wav2vec 2.0 (CTC) | Licence CC-BY-NC 4.0 (usage non commercial). |
-| `kiriku` | [AIHubSN/Kiriku-Wolof-ASR](https://huggingface.co/AIHubSN/Kiriku-Wolof-ASR) | whisper-large-v2 affiné | Accès sur demande (modèle *gated*). Sans jeton de langue forcé. |
+| Clé | Modèle | Base | Licence | À savoir |
+|---|---|---|---|---|
+| `whisper` | [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) | Whisper | Apache-2.0 | Le wolof (`wo`) **ne figure pas** dans la liste des langues de Whisper : le réglage de langue doit être documenté. |
+| `mms` | [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all) + adaptateur `wol` | wav2vec 2.0 (CTC) | CC-BY-NC 4.0 (usage non commercial) | L'adaptateur `adapter.wol.safetensors` est bien publié. |
+| `kiriku` | [AIHubSN/Kiriku-Wolof-ASR](https://huggingface.co/AIHubSN/Kiriku-Wolof-ASR) | whisper-large-v2 affiné | Apache-2.0 | Modèle *gated* : accès accordé automatiquement après acceptation des conditions sur sa page. Sans jeton de langue forcé. |
 
-L'exemple de code de la fiche Kiriku charge `AIHubSN/kiriku-ASR`, un identifiant différent du nom du dépôt : vérifier lequel se charge avant le premier test.
+L'exemple de code de la fiche Kiriku charge `AIHubSN/kiriku-ASR` : cet identifiant redirige vers `AIHubSN/Kiriku-Wolof-ASR` (vérifié via l'API Hugging Face), c'est donc le même modèle.
 
 ## Jeu de test
 
