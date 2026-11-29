@@ -48,3 +48,12 @@ def wer_phrase(reference: str, hypothese: str) -> float:
     import jiwer
 
     return jiwer.wer(reference, hypothese)
+
+
+def facteur_temps_reel(temps_s, durees_s) -> float:
+    """RTF = somme des temps / somme des durées."""
+    temps_s, durees_s = list(temps_s), list(durees_s)
+    total = sum(durees_s)
+    if total <= 0:
+        raise ValueError("durée audio totale nulle")
+    return sum(temps_s) / total
