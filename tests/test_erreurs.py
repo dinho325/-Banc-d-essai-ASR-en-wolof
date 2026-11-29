@@ -44,3 +44,21 @@ def test_echantillon_equilibre_reproductible_et_seulement_des_erreurs():
 def test_pas_assez_d_erreurs():
     with pytest.raises(ValueError):
         echantillonner_erreurs(predictions(n=6), total=50)
+
+
+def test_lecture_ecriture(tmp_path):
+    chemin = tmp_path / "erreurs.csv"
+    assert lire_erreurs(chemin) == []
+    ecrire_erreurs(chemin, [{"id": "a", "model": "mms", "categorie": "nombre"}])
+    assert chemin.read_text(encoding="utf-8").splitlines()[0] == ",".join(COLONNES_ERREURS)
+    assert lire_erreurs(chemin)[0]["categorie"] == "nombre"
+
+
+def test_resume_des_erreurs():
+    erreurs = [{"id": "1", "model": "mms", "categorie": "nombre"},
+               {"id": "2", "model": "mms", "categorie": " nombre "},
+               {"id": "3", "model": "kiriku", "categorie": ""},
+               {"id": "4", "model": "kiriku", "categorie": "accent"}]
+    comptes, avertissements = resumer_erreurs(erreurs, ["nombre", "autre"])
+    assert comptes[("mms", "nombre")] == 2 and comptes[("kiriku", NON_ANNOTEE)] == 1
+    assert len(avertissements) == 1 and "accent" in avertissements[0]
