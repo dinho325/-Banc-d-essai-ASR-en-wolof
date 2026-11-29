@@ -3,12 +3,13 @@
 ## Branches
 
 - `main` : version stable. On n'y pousse jamais directement.
-- `membre1/donnees`, `membre2/modeles`, `membre3/evaluation` : une branche par personne.
+- `@dinho325/donnees`, `@maigadems/modeles`, `@yohanfredyh/evaluation` : une branche par personne.
+- Travail transversal (installation, documentation) : une branche courte dédiée, par exemple `setup/etape0`.
 
 ## Routine
 
 ```bash
-git switch membre1/donnees          # sa propre branche
+git switch @maigadems/modeles       # sa propre branche
 git fetch origin
 git merge origin/main               # récupérer le travail des autres
 
