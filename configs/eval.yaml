@@ -4,6 +4,16 @@ normalisation:
   minuscules: true
   supprimer_ponctuation: true
   conserver_accents: true
+# variantes calculées pour chaque modèle (src/asr_wolof/evaluation/normalisation.py) :
+# brute = texte tel quel ; normalisee = principale ; souple = sans accents ni lettres doublées
+variantes: [brute, normalisee, souple]
+principale: normalisee
+# intervalle de confiance du WER : rééchantillonnage des phrases
+bootstrap:
+  tirages: 1000
+  niveau: 0.95
 erreurs:
   total: 50
+  condition: 16k
+  modeles: [whisper, mms, kiriku]   # répartition 17 / 17 / 16 dans cet ordre
   categories: [orthographe, mot_francais, nombre, nom_propre, mot_manquant, autre]
