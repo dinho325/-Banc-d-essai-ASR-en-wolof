@@ -75,3 +75,18 @@ def echantillonner_erreurs(predictions, total: int = 50, seed: int = 42, modeles
                             "hypothesis": p["hypothesis"], "segment_ref": seg_ref, "segment_hyp": seg_hyp,
                             "categorie": "", "annotateur": "", "commentaire": ""})
     return erreurs
+
+
+def resumer_erreurs(erreurs, categories=None) -> tuple[Counter, list[str]]:
+    """Compte les erreurs par modèle et par catégorie.
+
+    Retourne (Counter {(modèle, catégorie): n}, avertissements). Une ligne sans catégorie compte
+    comme « non_annotee » ; une catégorie hors de la liste de configs/eval.yaml est signalée.
+    """
+    comptes, avertissements = Counter(), []
+    for e in erreurs:
+        categorie = (e.get("categorie") or "").strip() or NON_ANNOTEE
+        if categories and categorie not in categories and categorie != NON_ANNOTEE:
+            avertissements.append(f"{e['id']} ({e['model']}) : catégorie inconnue « {categorie} »")
+        comptes[(e["model"], categorie)] += 1
+    return comptes, avertissements
