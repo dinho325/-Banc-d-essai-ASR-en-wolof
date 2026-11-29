@@ -127,6 +127,14 @@ pip install -e .
 cp .env.example .env             # puis y coller HF_TOKEN (ou : hf auth login)
 ```
 
+### Vérifier l'environnement
+
+```bash
+python scripts/00_verifier_env.py
+```
+
+Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'accès aux trois modèles. Tout doit être `OK` avant de lancer le pipeline.
+
 ## Utilisation
 
 > Les scripts sont pour l'instant des squelettes : chaque membre complète sa partie.
