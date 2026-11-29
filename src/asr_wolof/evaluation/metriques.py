@@ -1,11 +1,43 @@
-"""WER, CER et temps de calcul."""
+"""WER, CER et temps de calcul.
+
+Les taux sont calculés sur l'ensemble du corpus : erreurs totales / unités de référence totales.
+Ce n'est pas la moyenne des taux par phrase, qui donnerait autant de poids à une phrase de trois
+mots qu'à une phrase de trente.
+"""
+
+from __future__ import annotations
 
 
-def calculer_metriques(references, hypotheses):
-    """WER et CER sur l'ensemble du corpus (jiwer)."""
-    raise NotImplementedError
+def _paires_valides(references, hypotheses) -> tuple[list[str], list[str], int]:
+    """Écarte les phrases dont la référence est vide (un taux d'erreur n'y a pas de sens)."""
+    references, hypotheses = list(references), list(hypotheses)
+    if len(references) != len(hypotheses):
+        raise ValueError(f"{len(references)} références pour {len(hypotheses)} hypothèses")
+    paires = [(r, h) for r, h in zip(references, hypotheses) if r.strip()]
+    if not paires:
+        raise ValueError("aucune référence non vide")
+    return [r for r, _ in paires], [h for _, h in paires], len(references) - len(paires)
 
 
-def facteur_temps_reel(temps_s, durees_s):
-    """RTF = somme des temps / somme des durées."""
-    raise NotImplementedError
+def calculer_metriques(references, hypotheses) -> dict:
+    """WER et CER sur l'ensemble du corpus (jiwer), avec le détail des erreurs de mots.
+
+    Les textes doivent déjà être normalisés. Retourne aussi le nombre de phrases ignorées
+    parce que leur référence est vide.
+    """
+    import jiwer
+
+    refs, hyps, ignorees = _paires_valides(references, hypotheses)
+    mots = jiwer.process_words(refs, hyps)
+    car = jiwer.process_characters(refs, hyps)
+    return {
+        "wer": mots.wer,
+        "cer": car.cer,
+        "substitutions": mots.substitutions,
+        "suppressions": mots.deletions,
+        "insertions": mots.insertions,
+        "mots_reference": mots.hits + mots.substitutions + mots.deletions,
+        "caracteres_reference": car.hits + car.substitutions + car.deletions,
+        "phrases": len(refs),
+        "phrases_ignorees": ignorees,
+    }
