@@ -58,3 +58,13 @@ def test_joindre_et_evaluer(tmp_path):
     assert "| MMS `wol` | FLEURS |" in tableau_markdown(m)
     (c,) = [c for c in comparer_modeles(lignes, tirages=100) if c["source"] == "fleurs"]
     assert (c["model_a"], c["model_b"]) == ("mms", "kiriku") and c["ecart_wer"] > 0
+
+
+def test_prediction_hors_manifeste_et_couverture(tmp_path):
+    racine = jeu(tmp_path)
+    manif = lire_manifeste(racine / "test.csv")
+    preds = lire_predictions(racine / "predictions")
+    _, avert = joindre(preds[1:], manif)
+    assert any("sans prédiction" in a for a in avert)
+    with pytest.raises(ValueError):
+        joindre(preds + [dict(preds[0], id="inconnu")], manif)
