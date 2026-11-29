@@ -111,15 +111,22 @@ def decoder_ffmpeg(entree: Path, frequence: int = 16000):
 
 
 def lire_audio(entree: Path, frequence: int = 16000):
-    """Lit un fichier audio en mono à `frequence` : soundfile (wav, flac, mp3, ogg), sinon FFmpeg."""
+    """Lit un fichier audio en mono à `frequence` : soundfile (wav, flac, mp3, ogg), sinon FFmpeg.
+
+    soundfile est appelé directement : selon sa version, librosa.load bascule sur audioread
+    (déprécié, erreurs différentes) ou échoue ; ici le comportement ne dépend pas de librosa.
+    """
     import librosa
     import soundfile as sf
 
     try:
-        signal, _ = librosa.load(entree, sr=frequence, mono=True)
-        return signal
+        signal, origine = sf.read(entree, dtype="float32", always_2d=True)
     except sf.LibsndfileError:
         return decoder_ffmpeg(entree, frequence)
+    signal = signal.mean(axis=1)
+    if origine != frequence:
+        signal = librosa.resample(signal, orig_sr=origine, target_sr=frequence)
+    return signal
 
 
 def convertir_audio(entree: Path, sortie: Path, frequence: int = 16000) -> float:
