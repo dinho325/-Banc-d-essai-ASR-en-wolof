@@ -59,3 +59,14 @@ def reduire_doubles(texte: str) -> str:
 def normaliser_souple(texte: str) -> str:
     """Normalisation principale, puis sans accents ni lettres doublées."""
     return reduire_doubles(retirer_accents(normaliser(texte)))
+
+
+VARIANTES = {"brute": normaliser_brut, "normalisee": normaliser, "souple": normaliser_souple}
+
+
+def obtenir(nom: str):
+    """Fonction de normalisation à partir de son nom dans configs/eval.yaml."""
+    try:
+        return VARIANTES[nom]
+    except KeyError:
+        raise ValueError(f"normalisation inconnue : {nom} (attendu : {', '.join(VARIANTES)})") from None
