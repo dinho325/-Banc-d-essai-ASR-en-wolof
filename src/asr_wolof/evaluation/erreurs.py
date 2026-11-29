@@ -44,3 +44,9 @@ def segments_erreur(reference: str, hypothese: str) -> list[tuple[str, str, str]
     ref, hyp = o.references[0], o.hypotheses[0]
     return [(b.type, " ".join(ref[b.ref_start_idx:b.ref_end_idx]), " ".join(hyp[b.hyp_start_idx:b.hyp_end_idx]))
             for b in o.alignments[0] if b.type != "equal"]
+
+
+def repartition(total: int, n_modeles: int) -> list[int]:
+    """Quotas par modèle : 50 pour 3 donne [17, 17, 16]."""
+    base, reste = divmod(total, n_modeles)
+    return [base + (i < reste) for i in range(n_modeles)]
