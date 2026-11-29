@@ -93,3 +93,34 @@ def figure_barres(metriques, mesure: str, chemin: Path, titre: str) -> Path:
     _legende(axes[0][0])
     _titre(fig, titre)
     return _enregistrer(fig, chemin)
+
+
+def figure_rtf(metriques, chemin: Path) -> Path:
+    """Temps de calcul relatif (RTF) par modèle et condition, toutes sources confondues."""
+    plt = _pyplot()
+    rtf = {}  # (modèle, condition) -> somme des temps / somme des durées, sur toutes les sources
+    for m in _selection(metriques):
+        t, d = rtf.get((m["model"], m["condition"]), (0.0, 0.0))
+        rtf[(m["model"], m["condition"])] = (t + m["inference_s"], d + m["audio_s"])
+    rtf = {k: t / d for k, (t, d) in rtf.items()}
+    modeles = sorted({k[0] for k in rtf}, key=_ordre)
+    conditions = [c for c in CONDITIONS if any(k[1] == c for k in rtf)]
+    fig, ax = plt.subplots(figsize=(5.6, 3.2))
+    largeur = 0.8 / len(conditions)
+    haut = max(rtf.values())
+    for j, condition in enumerate(conditions):
+        nom, couleur = CONDITIONS[condition]
+        for i, modele in enumerate(modeles):
+            if (modele, condition) not in rtf:
+                continue
+            valeur = rtf[(modele, condition)]
+            x = i + (j - (len(conditions) - 1) / 2) * largeur
+            ax.bar(x, valeur, largeur * 0.92, color=couleur, label=nom if i == 0 else None)
+            ax.text(x, valeur + haut * 0.02, _virgule(valeur), ha="center", va="bottom", fontsize=8)
+    ax.set_xticks(range(len(modeles)), [NOMS.get(m, m).replace("`", "") for m in modeles])
+    ax.set_ylabel("RTF (temps de calcul / durée audio)")
+    ax.set_ylim(0, haut * 1.15)
+    ax.yaxis.set_major_formatter(lambda v, _: _virgule(v, 2))
+    _legende(ax)
+    _titre(fig, "Temps de calcul sur un GPU T4 (plus bas = plus rapide)")
+    return _enregistrer(fig, chemin)
