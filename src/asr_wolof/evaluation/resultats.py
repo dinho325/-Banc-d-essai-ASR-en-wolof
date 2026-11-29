@@ -59,3 +59,15 @@ def joindre(predictions, manifeste) -> tuple[list[dict], list[str]]:
         if attendus - ids:
             avertissements.append(f"{modele} {condition} : {len(attendus - ids)} ligne(s) du manifeste sans prédiction")
     return lignes, avertissements
+
+
+def par_groupes(lignes, cles) -> dict[tuple, list[dict]]:
+    """Regroupe les lignes selon les colonnes `cles`."""
+    groupes = defaultdict(list)
+    for l in lignes:
+        groupes[tuple(l[c] for c in cles)].append(l)
+    return groupes
+
+
+def _ordre(modele: str) -> int:
+    return ORDRE_MODELES.index(modele) if modele in ORDRE_MODELES else len(ORDRE_MODELES)
