@@ -15,6 +15,9 @@ from .metriques import calculer_metriques, comparer_bootstrap, facteur_temps_ree
 from .normalisation import obtenir
 
 COLONNES_PREDICTIONS = ["id", "condition", "model", "hypothesis", "audio_duration_s", "inference_time_s", "device"]
+COLONNES_METRIQUES = ["model", "condition", "source", "categorie", "normalisation", "phrases", "mots_reference",
+                      "wer", "wer_bas", "wer_haut", "cer", "substitutions", "suppressions", "insertions",
+                      "rtf", "audio_s", "inference_s"]
 ORDRE_MODELES = ("whisper", "mms", "kiriku")
 TOUT = "tout"
 
@@ -71,3 +74,28 @@ def par_groupes(lignes, cles) -> dict[tuple, list[dict]]:
 
 def _ordre(modele: str) -> int:
     return ORDRE_MODELES.index(modele) if modele in ORDRE_MODELES else len(ORDRE_MODELES)
+
+
+def evaluer(lignes, variantes=("brute", "normalisee", "souple"), tirages: int = 1000, niveau: float = 0.95,
+            graine: int = 42) -> list[dict]:
+    """Métriques par (modèle, condition, source), puis par catégorie quand une source en a plusieurs."""
+    resultats = []
+    groupes = {(m, c, s, TOUT): g for (m, c, s), g in par_groupes(lignes, ("model", "condition", "source")).items()}
+    for (m, c, s, cat), g in par_groupes(lignes, ("model", "condition", "source", "categorie")).items():
+        if len({l["categorie"] for l in lignes if l["source"] == s}) > 1:
+            groupes[(m, c, s, cat)] = g
+    for (modele, condition, source, categorie), g in sorted(
+            groupes.items(), key=lambda kv: (_ordre(kv[0][0]), kv[0][1], kv[0][2], kv[0][3] != TOUT, kv[0][3])):
+        durees = [float(l["audio_duration_s"]) for l in g]
+        temps = [float(l["inference_time_s"]) for l in g]
+        for variante in variantes:
+            norm = obtenir(variante)
+            refs = [norm(l["reference"]) for l in g]
+            hyps = [norm(l["hypothesis"]) for l in g]
+            m = calculer_metriques(refs, hyps)
+            bas, haut = intervalle_bootstrap(refs, hyps, tirages, niveau, graine)
+            resultats.append({"model": modele, "condition": condition, "source": source, "categorie": categorie,
+                              "normalisation": variante, **m, "wer_bas": bas, "wer_haut": haut,
+                              "rtf": facteur_temps_reel(temps, durees), "audio_s": sum(durees),
+                              "inference_s": sum(temps)})
+    return resultats
