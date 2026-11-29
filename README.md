@@ -109,6 +109,10 @@ Règles du projet :
 2. Dans l'onglet 🔑 *Secrets*, ajouter `HF_TOKEN` (votre jeton) et autoriser l'accès au notebook. Avec l'extension Colab de VS Code, les secrets ne sont pas accessibles : le notebook demande alors le jeton dans une invite masquée.
 3. Exécuter les cellules dans l'ordre : clonage, installation, connexion, vérification.
 
+### Sur Kaggle (si le quota Colab est épuisé)
+
+[`notebooks/kaggle.ipynb`](notebooks/kaggle.ipynb) reprend le même pipeline sur un T4 Kaggle (30 h de GPU par semaine). Prérequis : numéro de téléphone vérifié, *Accelerator* `GPU T4 x2`, *Internet* `On`, *Persistence* `Files only`, secret `HF_TOKEN`, audio du groupe dans un Dataset Kaggle **privé**. Les trois modèles doivent tourner sur la même plateforme pour que les RTF soient comparables ; indiquer la plateforme dans le rapport.
+
 ### En local
 
 Prérequis : Python 3.10 à 3.13, Git, FFmpeg. Un GPU est fortement conseillé.
