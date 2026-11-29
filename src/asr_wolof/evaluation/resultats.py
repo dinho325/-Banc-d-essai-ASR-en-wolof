@@ -18,6 +18,8 @@ COLONNES_PREDICTIONS = ["id", "condition", "model", "hypothesis", "audio_duratio
 COLONNES_METRIQUES = ["model", "condition", "source", "categorie", "normalisation", "phrases", "mots_reference",
                       "wer", "wer_bas", "wer_haut", "cer", "substitutions", "suppressions", "insertions",
                       "rtf", "audio_s", "inference_s"]
+COLONNES_COMPARAISONS = ["condition", "source", "model_a", "model_b", "ecart_wer", "ecart_bas", "ecart_haut",
+                         "proportion_a_meilleur", "phrases"]
 ORDRE_MODELES = ("whisper", "mms", "kiriku")
 TOUT = "tout"
 
@@ -99,3 +101,22 @@ def evaluer(lignes, variantes=("brute", "normalisee", "souple"), tirages: int = 
                               "rtf": facteur_temps_reel(temps, durees), "audio_s": sum(durees),
                               "inference_s": sum(temps)})
     return resultats
+
+
+def comparer_modeles(lignes, variante: str = "normalisee", tirages: int = 1000, niveau: float = 0.95,
+                     graine: int = 42) -> list[dict]:
+    """Bootstrap apparié pour chaque paire de modèles, sur les phrases communes."""
+    norm = obtenir(variante)
+    sorties = []
+    for (condition, source), g in sorted(par_groupes(lignes, ("condition", "source")).items()):
+        par_modele = {m: {l["id"]: l for l in ls} for (m,), ls in par_groupes(g, ("model",)).items()}
+        for a, b in combinations(sorted(par_modele, key=_ordre), 2):
+            ids = sorted(set(par_modele[a]) & set(par_modele[b]))
+            if not ids:
+                continue
+            refs = [norm(par_modele[a][i]["reference"]) for i in ids]
+            r = comparer_bootstrap(refs, [norm(par_modele[a][i]["hypothesis"]) for i in ids],
+                                   [norm(par_modele[b][i]["hypothesis"]) for i in ids], tirages, niveau, graine)
+            sorties.append({"condition": condition, "source": source, "model_a": a, "model_b": b, **r,
+                            "phrases": len(ids)})
+    return sorties
