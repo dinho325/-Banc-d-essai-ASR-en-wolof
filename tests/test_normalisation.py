@@ -25,3 +25,7 @@ def test_unicode_decompose_ramene_a_nfc():
 def test_espaces_et_valeurs_vides():
     assert normaliser("  a \t b\n c ") == "a b c"
     assert normaliser("") == "" and normaliser(None) == ""
+
+
+def test_brute_garde_casse_et_ponctuation():
+    assert normaliser_brut("  Démb,  dama dem. ") == "Démb, dama dem."
