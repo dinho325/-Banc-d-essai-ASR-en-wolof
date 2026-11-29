@@ -160,7 +160,8 @@ Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'ac
 ```bash
 python scripts/01_preparer_donnees.py            # FLEURS + fuite + groupe -> audio 16k/8k et data/manifests/ (détails : data/README.md)
 python scripts/02_transcrire.py --model whisper  # puis --model mms, --model kiriku ; ajouter --condition 8k
-python scripts/03_evaluer.py
+python scripts/03_evaluer.py                     # métriques, comparaisons, figures, erreurs à annoter
+python scripts/04_resumer_erreurs.py             # après annotation des 50 erreurs
 ```
 
 ### Transcription (`02_transcrire.py`)
