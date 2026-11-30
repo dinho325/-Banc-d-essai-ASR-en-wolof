@@ -56,6 +56,18 @@ Règles du projet :
 
 **Piège principal :** l'orthographe du wolof n'est pas stabilisée dans l'usage, ce qui fait exploser le WER. On ne conclut jamais sur le WER seul : il faut le CER **et** l'analyse qualitative. Les scores sont donnés avant et après normalisation. La normalisation principale conserve les lettres et les accents (`à é ë ó ñ ŋ`).
 
+### Normalisation
+
+Appliquée à l'identique aux références et aux hypothèses ([`normalisation.py`](src/asr_wolof/evaluation/normalisation.py)) :
+
+| Variante | Traitement | Sert à |
+|---|---|---|
+| `brute` | Unicode NFC, espaces | Ce que le modèle a réellement écrit (casse, ponctuation) |
+| `normalisee` (**principale**) | + minuscules, ponctuation et symboles retirés ; accents et `ñ ŋ` conservés | Les scores de référence |
+| `souple` | + accents retirés (sauf `ñ ŋ`), lettres doublées réduites (`aa` → `a`) | Mesurer la part du WER due à l'orthographe |
+
+Chaque WER est accompagné d'un **intervalle de confiance à 95 %** (bootstrap sur les phrases, 1 000 tirages). Deux modèles sont comparés par **bootstrap apparié** sur les mêmes phrases : si l'intervalle de l'écart contient 0, ils ne sont pas départagés.
+
 ## Analyse d'erreurs
 
 50 erreurs tirées au sort (graine fixe), réparties entre les trois modèles (17 / 17 / 16), classées à la main :
@@ -68,6 +80,8 @@ Règles du projet :
 | `nom_propre` | Personne, lieu, organisation |
 | `mot_manquant` | Mot absent de la transcription |
 | `autre` | Tout le reste (à commenter) |
+
+**Procédure.** `03_evaluer.py` tire l'échantillon une seule fois (condition 16k, graine 42) dans [`results/error_analysis/erreurs.csv`](results/error_analysis/erreurs.csv) : phrases fausses seulement, un segment d'erreur par phrase (`segment_ref` → `segment_hyp`). Chacun remplit `categorie`, `annotateur` (L1, L2, L3) et `commentaire`, puis `python scripts/04_resumer_erreurs.py` compte les erreurs par modèle et catégorie et trace la figure. Un fichier annoté n'est jamais écrasé (nouveau tirage seulement avec `--tirer-erreurs --forcer`).
 
 ## Extensions
 
@@ -141,27 +155,6 @@ Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'ac
 
 ## Utilisation
 
-> État : `01` et `02` sont opérationnels ; `03` est encore un squelette.
-
-```bash
-python scripts/01_preparer_donnees.py            # FLEURS + fuite + groupe -> audio 16k/8k et data/manifests/ (détails : data/README.md)
-python scripts/02_transcrire.py --model whisper  # puis --model mms, --model kiriku ; ajouter --condition 8k
-python scripts/03_evaluer.py
-```
-
-### Transcription (`02_transcrire.py`)
-
-- Un modèle par exécution ; sortie `results/predictions/<modele>_<condition>.csv`, écrite ligne par ligne. Relancer la même commande reprend après la dernière ligne (utile quand Colab coupe).
-- Temps mesuré : inférence seule, après un tour de chauffe, GPU synchronisé avant et après ; chargement du modèle et lecture du fichier exclus.
-- Réglages identiques pour Whisper et Kiriku : `task: transcribe`, pas de langue forcée (`language: null`, détection automatique), décodage glouton (`num_beams: 1`), float16 sur GPU. MMS : adaptateur `wol`, décodage CTC glouton, float32. Voir [`configs/models.yaml`](configs/models.yaml).
-- Essais : `--limite N` (5 fichiers par exemple) ; `--model-id openai/whisper-tiny --device cpu` pour tester la chaîne sans GPU. Les essais sont écrits dans `results/predictions/essai/`.
-
-### Démo (`demo_gradio.py`)
-
-```bash
-python scripts/demo_gradio.py --share            # lien public temporaire (Colab, Kaggle interactif)
-python scripts/demo_gradio.py --modeles mms kiriku
-```
 
 Un audio (micro ou fichier) est transcrit par chaque modèle coché, côte à côte : transcription, langue détectée par Whisper et Kiriku, temps d'inférence, RTF. Option « Simuler le téléphone (8 kHz) ». Avec le texte attendu, un WER et un CER **indicatifs** (normalisation simple) ; les scores officiels restent ceux de `03_evaluer.py`. Les trois modèles tiennent ensemble sur un T4 (~10 Go) ; ils sont chargés au premier passage et gardés en mémoire. Les exemples FLEURS apparaissent si `01_preparer_donnees.py` a été lancé.
 
@@ -177,14 +170,33 @@ Tout le monde enregistre des phrases, annote des erreurs et rédige le rapport. 
 
 ## Résultats
 
-| Modèle | Jeu | WER brut | WER normalisé | CER normalisé | RTF |
-|---|---|---|---|---|---|
-| Whisper large-v3 | FLEURS | – | – | – | – |
-| Whisper large-v3 | Groupe | – | – | – | – |
-| MMS `wol` | FLEURS | – | – | – | – |
-| MMS `wol` | Groupe | – | – | – | – |
-| Kiriku | FLEURS | – | – | – | – |
-| Kiriku | Groupe | – | – | – | – |
+FLEURS `wo_sn` test, 368 phrases (3 retirées pour fuite), Kaggle, un Tesla T4. Généré par `03_evaluer.py` ([`results/metrics/resume.md`](results/metrics/resume.md)). Le jeu du groupe sera ajouté dès que ses prédictions seront calculées.
+
+**16 kHz**
+
+| Modèle | Jeu | WER brut | WER normalisé (IC 95 %) | CER normalisé | WER souple | RTF |
+|---|---|---|---|---|---|---|
+| Whisper large-v3 | FLEURS | 142,1 % | 140,6 % (121,5 % – 161,6 %) | 88,2 % | 134,1 % | 0,167 |
+| MMS `wol` | FLEURS | 49,1 % | 38,5 % (37,0 % – 40,1 %) | 11,6 % | 28,1 % | 0,036 |
+| Kiriku | FLEURS | 47,9 % | 36,8 % (35,0 % – 38,7 %) | 12,8 % | 27,3 % | 0,102 |
+
+**8 kHz (téléphone simulé)**
+
+| Modèle | Jeu | WER brut | WER normalisé (IC 95 %) | CER normalisé | WER souple | RTF |
+|---|---|---|---|---|---|---|
+| Whisper large-v3 | FLEURS | 126,5 % | 125,5 % (111,5 % – 142,6 %) | 82,3 % | 119,6 % | 0,177 |
+| MMS `wol` | FLEURS | 50,0 % | 39,4 % (37,8 % – 40,9 %) | 11,9 % | 28,9 % | 0,037 |
+| Kiriku | FLEURS | 49,2 % | 38,4 % (36,5 % – 40,4 %) | 13,7 % | 29,1 % | 0,102 |
+
+![WER normalisé par modèle](results/figures/wer.png)
+
+**Constats sur FLEURS**
+
+- **Whisper large-v3 est inutilisable en wolof** : WER au-dessus de 100 %, car il ajoute des mots. Sur 4,1 % des phrases à 16 kHz (11,1 % à 8 kHz), sa sortie contient une autre écriture que l'alphabet latin (éthiopien, khmer, birman, arabe…), et 7,6 % de ses sorties sont plus de deux fois trop longues ([`diagnostics.csv`](results/metrics/diagnostics.csv)).
+- **Kiriku et MMS sont proches.** À 16 kHz, Kiriku a un WER plus bas de 1,7 point (IC 95 % : +0,2 à +3,2, bootstrap apparié) mais MMS a un CER plus bas (11,6 % contre 12,8 %). À 8 kHz, l'écart de WER n'est pas significatif (IC : −0,7 à +2,5). Kiriku a pu voir des phrases proches de FLEURS à l'entraînement : le jeu du groupe doit trancher.
+- **L'orthographe pèse lourd** : la normalisation souple fait baisser le WER d'environ 10 points pour MMS et Kiriku (38,5 % → 28,1 %, 36,8 % → 27,3 %). Une bonne partie des « erreurs » sont des graphies concurrentes d'un même mot.
+- **Le passage à 8 kHz coûte peu** à MMS et Kiriku (+0,9 et +1,6 point de WER).
+- **MMS est le plus rapide** : RTF 0,036, soit environ 3 fois plus vite que Kiriku (0,102) et 5 fois plus vite que Whisper (0,167).
 
 ## Conclusion
 

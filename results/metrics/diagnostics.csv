@@ -1,0 +1,7 @@
+model,condition,source,phrases,autre_ecriture,trop_longues,repetitions,ratio_longueur,ecritures
+whisper,16k,fleurs,368,0.0408,0.0761,0.0245,1.3431,ethiopic:6 sinhala:3 khmer:2 devanagari:1 myanmar:1 gurmukhi:1 malayalam:1
+whisper,8k,fleurs,368,0.1114,0.0598,0.0190,1.1413,myanmar:13 khmer:13 arabic:9 sinhala:3 bengali:1 gurmukhi:1 devanagari:1
+mms,16k,fleurs,368,0.0000,0.0000,0.0000,1.0049,
+mms,8k,fleurs,368,0.0000,0.0000,0.0000,1.0043,
+kiriku,16k,fleurs,368,0.0000,0.0000,0.0000,1.0420,
+kiriku,8k,fleurs,368,0.0000,0.0027,0.0027,1.0412,

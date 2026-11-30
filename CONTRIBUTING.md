@@ -50,6 +50,14 @@ La clé d'une ligne est le couple (`id`, `condition`).
 
 `id, model, reference, hypothesis, segment_ref, segment_hyp, categorie, annotateur, commentaire`
 
+Tiré par `03_evaluer.py` ; à la main, on ne remplit que `categorie` (liste de `configs/eval.yaml`), `annotateur` (L1, L2, L3) et `commentaire`.
+
+### Métriques (membre 3 → tous) : `results/metrics/metriques.csv`
+
+`model, condition, source, categorie, normalisation, phrases, mots_reference, wer, wer_bas, wer_haut, cer, substitutions, suppressions, insertions, rtf, audio_s, inference_s`
+
+Taux entre 0 et 1 (le WER peut dépasser 1). `categorie` vaut `tout` pour le jeu entier ; `wer_bas` / `wer_haut` bornent l'intervalle de confiance à 95 %. Généré, ne pas modifier à la main.
+
 ## À ne pas versionner
 
 Audio, poids de modèles, jetons (`.env`).
