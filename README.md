@@ -155,34 +155,6 @@ Le script contrôle Python, le GPU, FFmpeg, les versions clés, le jeton et l'ac
 
 ## Utilisation
 
-> État : `01` à `04` sont opérationnels.
-
-```bash
-python scripts/01_preparer_donnees.py            # FLEURS + fuite + groupe -> audio 16k/8k et data/manifests/ (détails : data/README.md)
-python scripts/02_transcrire.py --model whisper  # puis --model mms, --model kiriku ; ajouter --condition 8k
-python scripts/03_evaluer.py                     # métriques, comparaisons, figures, erreurs à annoter
-python scripts/04_resumer_erreurs.py             # après annotation des 50 erreurs
-```
-
-### Transcription (`02_transcrire.py`)
-
-- Un modèle par exécution ; sortie `results/predictions/<modele>_<condition>.csv`, écrite ligne par ligne. Relancer la même commande reprend après la dernière ligne (utile quand Colab coupe).
-- Temps mesuré : inférence seule, après un tour de chauffe, GPU synchronisé avant et après ; chargement du modèle et lecture du fichier exclus.
-- Réglages identiques pour Whisper et Kiriku : `task: transcribe`, pas de langue forcée (`language: null`, détection automatique), décodage glouton (`num_beams: 1`), float16 sur GPU. MMS : adaptateur `wol`, décodage CTC glouton, float32. Voir [`configs/models.yaml`](configs/models.yaml).
-- Essais : `--limite N` (5 fichiers par exemple) ; `--model-id openai/whisper-tiny --device cpu` pour tester la chaîne sans GPU. Les essais sont écrits dans `results/predictions/essai/`.
-
-### Évaluation (`03_evaluer.py`, `04_resumer_erreurs.py`)
-
-- Lit toutes les prédictions `results/predictions/<modele>_<condition>.csv` et le manifeste ; signale les lignes du manifeste sans prédiction. Environ 7 s sur CPU pour 2 208 prédictions.
-- Écrit dans `results/metrics/` : `metriques.csv` (une ligne par modèle, condition, jeu, catégorie et normalisation), `comparaisons.csv` (bootstrap apparié), `diagnostics.csv` (hallucinations) et `resume.md` (tableaux prêts à copier) ; les figures dans `results/figures/`. Détail des fichiers : [`results/README.md`](results/README.md).
-- Réglages dans [`configs/eval.yaml`](configs/eval.yaml) : variantes de normalisation, bootstrap, taille et répartition de l'échantillon d'erreurs.
-
-### Démo (`demo_gradio.py`)
-
-```bash
-python scripts/demo_gradio.py --share            # lien public temporaire (Colab, Kaggle interactif)
-python scripts/demo_gradio.py --modeles mms kiriku
-```
 
 Un audio (micro ou fichier) est transcrit par chaque modèle coché, côte à côte : transcription, langue détectée par Whisper et Kiriku, temps d'inférence, RTF. Option « Simuler le téléphone (8 kHz) ». Avec le texte attendu, un WER et un CER **indicatifs** (normalisation simple) ; les scores officiels restent ceux de `03_evaluer.py`. Les trois modèles tiennent ensemble sur un T4 (~10 Go) ; ils sont chargés au premier passage et gardés en mémoire. Les exemples FLEURS apparaissent si `01_preparer_donnees.py` a été lancé.
 
